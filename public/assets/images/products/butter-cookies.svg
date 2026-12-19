@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Butter Cookies illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF6EE"/>
+      <stop offset="1" stop-color="#EFE2CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="660" cy="110" r="130" fill="#D8B98C" opacity="0.28"/>
+  <circle cx="120" cy="470" r="110" fill="#E9DDCD" opacity="0.7"/>
+  <circle cx="700" cy="500" r="60" fill="#D8B98C" opacity="0.22"/>
+  <ellipse cx="400" cy="462" rx="230" ry="42" fill="#382B20" opacity="0.10"/>
+  <ellipse cx="400" cy="446" rx="218" ry="44" fill="#FFFFFF"/>
+  <ellipse cx="400" cy="440" rx="190" ry="34" fill="#F7F0E5"/>
+  
+  <ellipse cx="352" cy="388" rx="128" ry="72" fill="#E9C27D" transform="rotate(-8 352 388)"/>
+  <ellipse cx="330" cy="410" rx="118" ry="62" fill="#E9C27D" transform="rotate(6 330 410)"/>
+  <ellipse cx="452" cy="372" rx="128" ry="70" fill="#E9C27D" transform="rotate(8 452 372)"/>
+  <ellipse cx="452" cy="360" rx="118" ry="62" fill="#E3B678" transform="rotate(8 452 360)"/>
+  <circle cx="405" cy="342" r="11" fill="#D8B98C"/><circle cx="458" cy="328" r="10" fill="#D8B98C"/><circle cx="502" cy="356" r="12" fill="#D8B98C"/><circle cx="452" cy="380" r="10" fill="#D8B98C"/><circle cx="410" cy="386" r="9" fill="#D8B98C"/><circle cx="488" cy="398" r="9" fill="#D8B98C"/>
+  <circle cx="304" cy="398" r="10" fill="#D8B98C"/><circle cx="350" cy="380" r="9" fill="#D8B98C"/><circle cx="336" cy="430" r="10" fill="#D8B98C"/>
+  
+  <text x="400" y="566" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#6B422F">Butter Cookies</text>
+</svg>

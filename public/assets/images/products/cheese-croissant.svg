@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Cheese Croissant illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF6EE"/>
+      <stop offset="1" stop-color="#EFE2CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="660" cy="110" r="130" fill="#D8B98C" opacity="0.28"/>
+  <circle cx="120" cy="470" r="110" fill="#E9DDCD" opacity="0.7"/>
+  <circle cx="700" cy="500" r="60" fill="#D8B98C" opacity="0.22"/>
+  <ellipse cx="400" cy="462" rx="230" ry="42" fill="#382B20" opacity="0.10"/>
+  <ellipse cx="400" cy="446" rx="218" ry="44" fill="#FFFFFF"/>
+  <ellipse cx="400" cy="440" rx="190" ry="34" fill="#F7F0E5"/>
+  
+  <path d="M212 396 C210 322 270 250 350 236 C400 196 452 214 462 252 C540 240 606 308 588 392 C556 420 500 414 462 392 C440 424 374 428 350 396 C306 420 244 422 212 396 Z" fill="#D9A05B"/>
+  <path d="M270 372 C268 316 314 270 372 262 C408 236 438 250 444 280 C498 272 540 318 532 372 C504 392 468 384 446 362 C426 388 386 392 368 366 C336 388 294 388 270 372 Z" fill="#F3D49A"/>
+  <path d="M312 268 C320 308 320 340 308 372 M392 232 C404 280 404 328 392 372 M468 258 C486 300 492 334 482 366" stroke="#D9A05B" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <path d="M352 350 Q400 372 448 344" stroke="#F6E1A8" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <text x="400" y="566" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#6B422F">Cheese Croissant</text>
+</svg>

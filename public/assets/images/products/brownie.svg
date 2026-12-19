@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Brownie illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF6EE"/>
+      <stop offset="1" stop-color="#EFE2CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="660" cy="110" r="130" fill="#D8B98C" opacity="0.28"/>
+  <circle cx="120" cy="470" r="110" fill="#E9DDCD" opacity="0.7"/>
+  <circle cx="700" cy="500" r="60" fill="#D8B98C" opacity="0.22"/>
+  <ellipse cx="400" cy="462" rx="230" ry="42" fill="#382B20" opacity="0.10"/>
+  <ellipse cx="400" cy="446" rx="218" ry="44" fill="#FFFFFF"/>
+  <ellipse cx="400" cy="440" rx="190" ry="34" fill="#F7F0E5"/>
+  
+  <rect x="260" y="300" width="280" height="150" rx="22" fill="#3E2618"/>
+  <rect x="244" y="276" width="300" height="130" rx="22" fill="#5B3A22"/>
+  <rect x="262" y="290" width="264" height="54" rx="18" fill="#7A5132"/>
+  <path d="M300 320 C340 302 380 330 420 314 C456 300 492 322 500 332" stroke="#3E2618" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="294" cy="312" r="9" fill="#2B1A10"/><circle cx="338" cy="322" r="9" fill="#2B1A10"/><circle cx="382" cy="312" r="9" fill="#2B1A10"/><circle cx="426" cy="322" r="9" fill="#2B1A10"/><circle cx="470" cy="312" r="9" fill="#2B1A10"/><circle cx="514" cy="322" r="9" fill="#2B1A10"/>
+  <path d="M320 372 q10 -12 20 0 q-10 12 -20 0Z" fill="#D8B98C"/><path d="M370 372 q10 -12 20 0 q-10 12 -20 0Z" fill="#D8B98C"/><path d="M420 372 q10 -12 20 0 q-10 12 -20 0Z" fill="#D8B98C"/><path d="M470 372 q10 -12 20 0 q-10 12 -20 0Z" fill="#D8B98C"/>
+  
+  <text x="400" y="566" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#6B422F">Brownie</text>
+</svg>

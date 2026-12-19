@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Illustration of freshly baked breads and pastries on a wooden counter">
+  <defs>
+    <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF4E8"/>
+      <stop offset="1" stop-color="#E9DDCD"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="32" fill="url(#sbg)"/>
+  <circle cx="540" cy="96" r="96" fill="#D8B98C" opacity="0.35"/>
+  <circle cx="110" cy="360" r="80" fill="#D8B98C" opacity="0.22"/>
+  <rect x="0" y="360" width="640" height="120" fill="#B98A5B"/>
+  <rect x="0" y="360" width="640" height="18" fill="#D8B98C"/>
+  <!-- Loaf -->
+  <path d="M96 364 C84 300 126 254 176 250 C204 220 264 222 288 252 C340 258 368 304 354 364 Z" fill="#C58C4E"/>
+  <path d="M130 344 C122 306 146 278 178 272 C202 252 250 252 272 274 C306 282 326 314 320 344 Z" fill="#E8C48C"/>
+  <path d="M180 290 Q226 268 270 292 M190 318 Q228 300 262 320" stroke="#B27A3F" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- Croissants -->
+  <ellipse cx="460" cy="350" rx="120" ry="44" fill="#D9A05B"/>
+  <ellipse cx="460" cy="334" rx="108" ry="40" fill="#F3D49A"/>
+  <path d="M392 334 C420 300 500 300 528 334 M420 350 Q460 328 500 350" stroke="#D9A05B" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- Steaming cup -->
+  <path d="M286 296 H354 L344 362 Q320 372 296 362 Z" fill="#FFFFFF"/>
+  <path d="M352 310 q30 0 26 24 q-4 18 -30 14" stroke="#FFFFFF" stroke-width="10" fill="none"/>
+  <path d="M304 282 q-10 -18 4 -34 M328 282 q-10 -18 4 -34" stroke="#D8B98C" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <!-- Wheat sprig -->
+  <path d="M548 330 C560 280 578 236 600 200" stroke="#6B422F" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="560" cy="280" rx="10" ry="18" fill="#D8B98C" transform="rotate(20 560 280)"/><ellipse cx="569" cy="262" rx="10" ry="18" fill="#D8B98C" transform="rotate(23 569 262)"/><ellipse cx="578" cy="244" rx="10" ry="18" fill="#D8B98C" transform="rotate(26 578 244)"/><ellipse cx="587" cy="226" rx="10" ry="18" fill="#D8B98C" transform="rotate(29 587 226)"/><ellipse cx="596" cy="208" rx="10" ry="18" fill="#D8B98C" transform="rotate(32 596 208)"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Sweet Crumbs Bakery placeholder illustration">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF6EE"/>
+      <stop offset="1" stop-color="#EFE2CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#pbg)"/>
+  <circle cx="400" cy="280" r="120" fill="#E9DDCD"/>
+  <path d="M340 300c0-32 26-52 60-52s60 20 60 52Z" fill="#6B422F"/>
+  <path d="M350 300h100l-12 56c-20 12-56 12-76 0l-12-56Z" fill="#D8B98C"/>
+  <circle cx="400" cy="240" r="10" fill="#6B422F"/>
+  <path d="M362 320h76M370 342h60" stroke="#6B422F" stroke-width="5" stroke-linecap="round"/>
+  <text x="400" y="450" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" fill="#6B422F">Sweet Crumbs Bakery</text>
+  <text x="400" y="482" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#6B422F" opacity="0.7">Freshly baked, every single day</text>
+</svg>

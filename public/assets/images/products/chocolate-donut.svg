@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Chocolate Donut illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF6EE"/>
+      <stop offset="1" stop-color="#EFE2CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="660" cy="110" r="130" fill="#D8B98C" opacity="0.28"/>
+  <circle cx="120" cy="470" r="110" fill="#E9DDCD" opacity="0.7"/>
+  <circle cx="700" cy="500" r="60" fill="#D8B98C" opacity="0.22"/>
+  <ellipse cx="400" cy="462" rx="230" ry="42" fill="#382B20" opacity="0.10"/>
+  <ellipse cx="400" cy="446" rx="218" ry="44" fill="#FFFFFF"/>
+  <ellipse cx="400" cy="440" rx="190" ry="34" fill="#F7F0E5"/>
+  
+  <ellipse cx="400" cy="390" rx="176" ry="78" fill="#FFFFFF"/>
+  <ellipse cx="400" cy="352" rx="178" ry="86" fill="#D9A05B"/>
+  <ellipse cx="400" cy="342" rx="162" ry="74" fill="#5B3A22"/>
+  <rect x="494.0" y="290.0" width="24" height="8" rx="4" fill="#FFFFFF" transform="rotate(0 494.0 290.0)"/><rect x="286.0" y="290.0" width="24" height="8" rx="4" fill="#D8B98C" transform="rotate(47 286.0 290.0)"/>
+  <ellipse cx="400" cy="346" rx="52" ry="24" fill="#D9A05B"/>
+  <ellipse cx="400" cy="350" rx="44" ry="19" fill="#FFFFFF"/>
+  <path d="M268 318 C310 282 380 270 432 276" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="12" fill="none" stroke-linecap="round"/>
+  
+  <text x="400" y="566" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#6B422F">Chocolate Donut</text>
+</svg>
