@@ -6,10 +6,7 @@ export default function FAQItem({ question, answer, category, defaultOpen = fals
       className="group rounded-2xl border border-beige bg-white px-4 py-1 shadow-soft open:shadow-card sm:px-5"
       open={defaultOpen || undefined}
     >
-      <summary
-        className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium text-dark marker:hidden [&::-webkit-details-marker]:hidden"
-        aria-label={question}
-      >
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-medium text-dark marker:hidden [&::-webkit-details-marker]:hidden">
         <span className="flex-1">
           {category ? (
             <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-chocolate/70">

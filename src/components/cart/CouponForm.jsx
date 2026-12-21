@@ -59,7 +59,7 @@ export default function CouponForm() {
         </span>
         <div>
           <h2 className="font-heading text-xl font-semibold text-dark">Have a coupon?</h2>
-          <p className="mt-0.5 text-xs leading-relaxed text-dark/60">
+          <p className="mt-0.5 text-xs leading-relaxed text-dark/70">
             One coupon per order. Discounts apply to the merchandise subtotal before delivery.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function CouponForm() {
 
       {activeCodes.length > 0 && !appliedCoupon ? (
         <div className="mt-4 border-t border-beige pt-3">
-          <p className="text-xs font-medium text-dark/55">Available demo codes (click to fill):</p>
+          <p className="text-xs font-medium text-dark/70">Available demo codes (click to fill):</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {activeCodes.map((activeCode) => (
               <button
@@ -137,7 +137,7 @@ export default function CouponForm() {
             ))}
           </div>
           {couponCode && !appliedCoupon ? (
-            <p className="mt-2 text-xs text-dark/55">
+            <p className="mt-2 text-xs text-dark/70">
               Stored coupon <span className="font-mono">{couponCode}</span> is no longer valid. Apply a
               valid code or remove it at checkout.
             </p>

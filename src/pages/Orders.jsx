@@ -79,7 +79,7 @@ export default function Orders() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-heading text-xl font-semibold text-dark">
                   Order History{' '}
-                  <span className="text-sm font-normal text-dark/55">
+                  <span className="text-sm font-normal text-dark/70">
                     ({myOrders.length} {myOrders.length === 1 ? 'order' : 'orders'})
                   </span>
                 </h2>
@@ -100,7 +100,7 @@ export default function Orders() {
                       <div className="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
                         <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
                           <div>
-                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">
+                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">
                               Order ID
                             </dt>
                             <dd className="mt-0.5 font-mono text-sm font-bold tracking-wide text-dark">
@@ -108,13 +108,13 @@ export default function Orders() {
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">
+                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">
                               Placed on
                             </dt>
                             <dd className="mt-0.5 text-dark/80">{formatDisplayDate(order.createdAt)}</dd>
                           </div>
                           <div>
-                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">
+                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">
                               Total
                             </dt>
                             <dd className="mt-0.5 font-semibold text-chocolate">
@@ -122,7 +122,7 @@ export default function Orders() {
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">
+                            <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">
                               Status
                             </dt>
                             <dd className="mt-0.5">
@@ -132,7 +132,7 @@ export default function Orders() {
                         </dl>
 
                         <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="text-xs text-dark/55">
+                          <span className="text-xs text-dark/70">
                             {itemCount(order)} {itemCount(order) === 1 ? 'item' : 'items'}
                           </span>
                           <button
@@ -168,7 +168,7 @@ export default function Orders() {
                                     />
                                     <div className="min-w-0 flex-1">
                                       <p className="text-sm font-semibold text-dark">{item.name}</p>
-                                      <p className="mt-0.5 text-xs text-dark/60">
+                                      <p className="mt-0.5 text-xs text-dark/70">
                                         {formatPKR(item.unitPrice)} × {item.quantity}
                                       </p>
                                       {item.customization ? (
@@ -211,11 +211,11 @@ export default function Orders() {
                                   {formatDisplayDate(order.delivery.date)} · {order.delivery.time}
                                 </p>
                                 {order.delivery.notes ? (
-                                  <p className="mt-2 text-xs text-dark/65">
+                                  <p className="mt-2 text-xs text-dark/70">
                                     <span className="font-semibold">Notes:</span> {order.delivery.notes}
                                   </p>
                                 ) : null}
-                                <p className="mt-3 text-[11px] text-dark/50">
+                                <p className="mt-3 text-[11px] text-dark/70">
                                   Placed {formatDisplayDateTime(order.createdAt)}
                                 </p>
                               </div>
@@ -226,11 +226,11 @@ export default function Orders() {
                                 </h3>
                                 <dl className="mt-2 space-y-1.5 text-xs">
                                   <div className="flex justify-between gap-2">
-                                    <dt className="text-dark/60">Subtotal</dt>
+                                    <dt className="text-dark/70">Subtotal</dt>
                                     <dd className="text-dark">{formatPKR(order.subtotal)}</dd>
                                   </div>
                                   <div className="flex justify-between gap-2">
-                                    <dt className="text-dark/60">
+                                    <dt className="text-dark/70">
                                       Discount{order.couponCode ? ` (${order.couponCode})` : ''}
                                     </dt>
                                     <dd className={order.discount > 0 ? 'text-emerald-700' : 'text-dark'}>
@@ -238,7 +238,7 @@ export default function Orders() {
                                     </dd>
                                   </div>
                                   <div className="flex justify-between gap-2">
-                                    <dt className="text-dark/60">Delivery</dt>
+                                    <dt className="text-dark/70">Delivery</dt>
                                     <dd className="text-dark">
                                       {order.deliveryCharge === 0 ? 'Free' : formatPKR(order.deliveryCharge)}
                                     </dd>
@@ -250,7 +250,7 @@ export default function Orders() {
                                     </dd>
                                   </div>
                                 </dl>
-                                <p className="mt-2.5 text-[11px] text-dark/55">
+                                <p className="mt-2.5 text-[11px] text-dark/70">
                                   Payment method: {order.paymentMethod}
                                 </p>
                               </div>

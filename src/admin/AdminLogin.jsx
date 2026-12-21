@@ -81,7 +81,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-br from-chocolate via-[#5C331A] to-dark px-4 py-8 text-white">
+    <main className="flex min-h-screen flex-col bg-gradient-to-br from-chocolate via-[#5C331A] to-dark px-4 py-8 text-white">
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center">
         <Link to="/" className="mx-auto mb-6 inline-flex items-center gap-2.5 rounded-lg" aria-label="Sweet Crumbs Bakery — home">
           <LogoMark className="h-11 w-11" />
@@ -95,7 +95,7 @@ export default function AdminLogin() {
             </span>
             <div>
               <h1 className="font-heading text-2xl font-bold text-dark">Admin Sign In</h1>
-              <p className="mt-1 text-sm text-dark/65">Sign in to manage products, orders, and store settings.</p>
+              <p className="mt-1 text-sm text-dark/70">Sign in to manage products, orders, and store settings.</p>
             </div>
           </div>
 
@@ -183,6 +183,6 @@ export default function AdminLogin() {
           <Icon name="chevronLeft" className="h-4 w-4" /> Back to storefront
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

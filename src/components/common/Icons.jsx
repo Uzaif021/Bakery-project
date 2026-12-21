@@ -133,7 +133,11 @@ export function StarRating({ rating = 0, className = 'w-4 h-4', showValue = true
   const value = Number(rating) || 0;
   const stars = [1, 2, 3, 4, 5];
   return (
-    <span className="inline-flex items-center gap-0.5 text-caramel" aria-label={`Rated ${value.toFixed(1)} out of 5`}>
+    <span
+      role="img"
+      className="inline-flex items-center gap-0.5 text-caramel"
+      aria-label={`Rated ${value.toFixed(1)} out of 5`}
+    >
       {stars.map((s) => (
         <StarIcon key={s} progress={Math.max(0, Math.min(1, value - (s - 1)))} className={className} />
       ))}

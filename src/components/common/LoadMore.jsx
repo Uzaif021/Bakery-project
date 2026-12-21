@@ -13,7 +13,7 @@ export default function LoadMore({ remaining = 0, onClick, loading = false, labe
         )}
         {label}
       </button>
-      <p className="text-xs text-dark/60" aria-live="polite">
+      <p className="text-xs text-dark/70" aria-live="polite">
         Showing more of {remaining} remaining {remaining === 1 ? 'result' : 'results'}
       </p>
     </div>

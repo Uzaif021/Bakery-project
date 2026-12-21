@@ -40,7 +40,11 @@ const STOCK_STYLES = {
 
 function Stars({ value }) {
   return (
-    <span className="inline-flex items-center gap-0.5 text-caramel" aria-label={`${value} out of 5 stars`}>
+    <span
+      role="img"
+      className="inline-flex items-center gap-0.5 text-caramel"
+      aria-label={`${value} out of 5 stars`}
+    >
       {[1, 2, 3, 4, 5].map((s) => (
         <Icon
           key={s}
@@ -207,7 +211,7 @@ export default function ProductDetails() {
                 <span className="text-dark/25" aria-hidden="true">
                   •
                 </span>
-                <span className="text-xs text-dark/50">SKU: {product.sku}</span>
+                <span className="text-xs text-dark/70">SKU: {product.sku}</span>
               </div>
 
               <h1 className="mt-2 font-heading text-3xl font-bold leading-tight text-dark sm:text-4xl">
@@ -216,7 +220,7 @@ export default function ProductDetails() {
 
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <StarRating rating={product.rating} />
-                <span className="text-xs text-dark/55">
+                <span className="text-xs text-dark/70">
                   {approvedReviews.length > 0
                     ? `${approvedReviews.length} customer ${approvedReviews.length === 1 ? 'review' : 'reviews'}`
                     : 'No customer reviews yet'}
@@ -232,14 +236,14 @@ export default function ProductDetails() {
                 product.previousPrice &&
                 product.previousPrice > product.price ? (
                   <>
-                    <span className="text-lg text-dark/45 line-through">
+                    <span className="text-lg text-dark/70 line-through">
                       {formatPKR(product.previousPrice)}
                     </span>
                     <span className="pill bg-chocolate text-white">Save {discount}%</span>
                   </>
                 ) : null}
                 {product.customizable && customization.size !== 'Small' ? (
-                  <span className="text-xs text-dark/55">
+                  <span className="text-xs text-dark/70">
                     Base {formatPKR(product.price)} + {formatPKR(getSizeAdjustment(customization.size))}{' '}
                     {customization.size} size
                   </span>
@@ -295,7 +299,7 @@ export default function ProductDetails() {
                               className="sr-only"
                             />
                             <span className="text-sm font-semibold text-dark">{size}</span>
-                            <span className="mt-0.5 text-xs text-dark/60">
+                            <span className="mt-0.5 text-xs text-dark/70">
                               {adj === 0 ? formatPKR(product.price) : `+${formatPKR(adj)}`}
                             </span>
                           </label>
@@ -439,7 +443,7 @@ export default function ProductDetails() {
                   </div>
 
                   <div className="text-right">
-                    <p className="text-xs font-medium uppercase tracking-wider text-dark/50">Line total</p>
+                    <p className="text-xs font-medium uppercase tracking-wider text-dark/70">Line total</p>
                     <p className="font-heading text-2xl font-bold text-chocolate" aria-live="polite">
                       {formatPKR(lineTotal)}
                     </p>
@@ -505,7 +509,7 @@ export default function ProductDetails() {
           {approvedReviews.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-caramel/70 bg-cream/50 px-5 py-8 text-center">
               <p className="font-heading text-lg font-semibold text-dark">No approved reviews yet</p>
-              <p className="mx-auto mt-1 max-w-md text-sm text-dark/65">
+              <p className="mx-auto mt-1 max-w-md text-sm text-dark/70">
                 This treat hasn&apos;t been reviewed yet. Sample reviews for other products live on their
                 own pages.
               </p>
@@ -529,7 +533,7 @@ export default function ProductDetails() {
                       </span>
                       <div className="leading-tight">
                         <p className="text-sm font-semibold text-dark">{review.customerName}</p>
-                        <p className="text-xs text-dark/50">{formatDisplayDate(review.createdAt)}</p>
+                        <p className="text-xs text-dark/70">{formatDisplayDate(review.createdAt)}</p>
                       </div>
                     </div>
                     <Stars value={review.rating} />

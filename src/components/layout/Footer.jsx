@@ -58,7 +58,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Quick links" className="lg:col-span-2">
-          <h3 className="font-heading text-base font-semibold text-white">Quick Links</h3>
+          <h2 className="font-heading text-base font-semibold text-white">Quick Links</h2>
           <ul className="mt-4 space-y-2.5 text-sm">
             {QUICK_LINKS.map((link) => (
               <li key={link.to}>
@@ -71,7 +71,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Product categories" className="lg:col-span-3">
-          <h3 className="font-heading text-base font-semibold text-white">Product Categories</h3>
+          <h2 className="font-heading text-base font-semibold text-white">Product Categories</h2>
           <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-1">
             {categories.slice(0, 7).map((cat) => (
               <li key={cat.id}>
@@ -93,7 +93,7 @@ export default function Footer() {
 
         <div className="space-y-6 lg:col-span-3">
           <nav aria-label="Customer service">
-            <h3 className="font-heading text-base font-semibold text-white">Customer Service</h3>
+            <h2 className="font-heading text-base font-semibold text-white">Customer Service</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICE_LINKS.map((link) => (
                 <li key={link.to}>
@@ -106,7 +106,7 @@ export default function Footer() {
           </nav>
 
           <div>
-            <h3 className="font-heading text-base font-semibold text-white">Get in Touch</h3>
+            <h2 className="font-heading text-base font-semibold text-white">Get in Touch</h2>
             <ul className="mt-4 space-y-3 text-sm text-cream/70">
               <li className="flex gap-2.5">
                 <Icon name="mapPin" className="mt-0.5 h-4 w-4 shrink-0 text-caramel" />
@@ -130,7 +130,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-heading text-base font-semibold text-white">Opening Hours</h3>
+            <h2 className="font-heading text-base font-semibold text-white">Opening Hours</h2>
             <ul className="mt-4 space-y-2 text-sm text-cream/70">
               <li className="flex gap-2.5">
                 <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-caramel" />

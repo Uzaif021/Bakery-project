@@ -146,7 +146,7 @@ export default function Newsletter({ compact = false }) {
             </form>
           )}
 
-          <p className={`mx-auto mt-4 flex max-w-lg items-start justify-center gap-2 text-xs leading-relaxed ${compact ? 'text-dark/60' : 'text-cream/65'}`}>
+          <p className={`mx-auto mt-4 flex max-w-lg items-start justify-center gap-2 text-xs leading-relaxed ${compact ? 'text-dark/70' : 'text-cream/65'}`}>
             <Icon name="info" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>{DEMO_DISCLOSURES.newsletter}</span>
           </p>

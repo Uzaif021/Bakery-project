@@ -106,7 +106,7 @@
   }
 
   .field-hint {
-    @apply mt-1.5 text-xs text-dark/60;
+    @apply mt-1.5 text-xs text-dark/70;
   }
 
   .card {

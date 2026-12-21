@@ -27,7 +27,7 @@ export default function CheckoutForm({ values, errors = {}, onChange, today, for
             <h2 id="checkout-contact-heading" className="font-heading text-xl font-semibold text-dark">
               Contact Details
             </h2>
-            <p className="mt-0.5 text-xs text-dark/60">
+            <p className="mt-0.5 text-xs text-dark/70">
               We&apos;ll use these details to confirm your demo order.
             </p>
           </div>
@@ -84,7 +84,7 @@ export default function CheckoutForm({ values, errors = {}, onChange, today, for
             <h2 id="checkout-address-heading" className="font-heading text-xl font-semibold text-dark">
               Delivery Address
             </h2>
-            <p className="mt-0.5 text-xs text-dark/60">
+            <p className="mt-0.5 text-xs text-dark/70">
               Where should we bring your freshly baked order? (Demo only — nothing is actually delivered.)
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function CheckoutForm({ values, errors = {}, onChange, today, for
             <h2 id="checkout-delivery-heading" className="font-heading text-xl font-semibold text-dark">
               Delivery Date &amp; Time
             </h2>
-            <p className="mt-0.5 text-xs text-dark/60">
+            <p className="mt-0.5 text-xs text-dark/70">
               Choose today or any future date and a convenient two-hour time slot.
             </p>
           </div>
@@ -227,7 +227,7 @@ export default function CheckoutForm({ values, errors = {}, onChange, today, for
             <h2 id="checkout-payment-heading" className="font-heading text-xl font-semibold text-dark">
               Payment Method
             </h2>
-            <p className="mt-0.5 text-xs text-dark/60">
+            <p className="mt-0.5 text-xs text-dark/70">
               No card, bank or wallet details are ever collected in this demo.
             </p>
           </div>
@@ -257,7 +257,7 @@ export default function CheckoutForm({ values, errors = {}, onChange, today, for
                     <span className="text-sm font-semibold text-dark">{method}</span>
                     <span className="pill bg-emerald-100 text-emerald-800">Default</span>
                   </span>
-                  <span className="mt-0.5 block text-xs text-dark/60">
+                  <span className="mt-0.5 block text-xs text-dark/70">
                     Pay with cash when your demo order arrives. No online payment is processed.
                   </span>
                 </span>
@@ -280,7 +280,7 @@ export default function CheckoutForm({ values, errors = {}, onChange, today, for
                 <span className="text-sm font-semibold text-dark/70">{UNAVAILABLE_PAYMENT_METHOD}</span>
                 <span className="pill bg-amber-100 text-amber-900">{DEMO_DISCLOSURES.onlinePayment}</span>
               </span>
-              <span id="online-payment-note" className="mt-0.5 block text-xs text-dark/60">
+              <span id="online-payment-note" className="mt-0.5 block text-xs text-dark/70">
                 Online Payment is unavailable in this frontend-only demo. Please use Cash on Delivery.
               </span>
             </span>

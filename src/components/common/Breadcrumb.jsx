@@ -6,7 +6,7 @@ export default function Breadcrumb({ items = [], className = '', light = false }
   if (!items.length) return null;
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol className={`flex flex-wrap items-center gap-1.5 text-xs ${light ? 'text-white/75' : 'text-dark/60'}`}>
+      <ol className={`flex flex-wrap items-center gap-1.5 text-xs ${light ? 'text-white/75' : 'text-dark/70'}`}>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (

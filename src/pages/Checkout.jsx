@@ -284,7 +284,7 @@ export default function Checkout() {
                   disabled={submitting}
                 />
 
-                <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-dark/60">
+                <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-dark/70">
                   <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0 text-chocolate" />
                   <span>
                     This is a frontend-only demonstration. Your details stay in this browser, nothing is sent
@@ -315,7 +315,7 @@ export default function Checkout() {
                       Fix the flagged cart items on the cart page to enable ordering.
                     </p>
                   ) : (
-                    <p className="mt-2 text-center text-xs text-dark/55">
+                    <p className="mt-2 text-center text-xs text-dark/70">
                       By placing this demo order you agree it is stored locally only.
                     </p>
                   )}

@@ -79,8 +79,8 @@ export default function Account() {
               </span>
               <div className="min-w-0">
                 <h2 className="font-heading text-2xl font-bold text-dark">{currentUser.fullName}</h2>
-                <p className="truncate text-sm text-dark/65">{currentUser.email}</p>
-                <p className="mt-0.5 text-xs text-dark/50">
+                <p className="truncate text-sm text-dark/70">{currentUser.email}</p>
+                <p className="mt-0.5 text-xs text-dark/70">
                   Member since {formatDisplayDate(currentUser.createdAt)}
                 </p>
               </div>
@@ -88,17 +88,17 @@ export default function Account() {
 
             <dl className="grid grid-cols-3 gap-3 text-center sm:gap-4">
               <div className="rounded-xl bg-cream/80 px-4 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">Orders</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">Orders</dt>
                 <dd className="mt-0.5 font-heading text-2xl font-bold text-chocolate">{stats.orderCount}</dd>
               </div>
               <div className="rounded-xl bg-cream/80 px-4 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">Total spent</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">Total spent</dt>
                 <dd className="mt-0.5 font-heading text-lg font-bold text-chocolate sm:text-xl">
                   {formatPKR(stats.totalSpending)}
                 </dd>
               </div>
               <div className="rounded-xl bg-cream/80 px-4 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">Wishlist</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">Wishlist</dt>
                 <dd className="mt-0.5 font-heading text-2xl font-bold text-chocolate">{wishlistCount}</dd>
               </div>
             </dl>
@@ -116,7 +116,7 @@ export default function Account() {
                     <h2 id="profile-heading" className="font-heading text-xl font-semibold text-dark">
                       Profile Details
                     </h2>
-                    <p className="mt-0.5 text-xs text-dark/60">
+                    <p className="mt-0.5 text-xs text-dark/70">
                       Update your contact details to speed up checkout.
                     </p>
                   </div>
@@ -135,7 +135,7 @@ export default function Account() {
                     <h2 id="password-heading" className="font-heading text-xl font-semibold text-dark">
                       Change Password
                     </h2>
-                    <p className="mt-0.5 text-xs text-dark/60">
+                    <p className="mt-0.5 text-xs text-dark/70">
                       Demo-only password stored locally in this browser.
                     </p>
                   </div>
@@ -158,7 +158,7 @@ export default function Account() {
                     <span className="flex items-center gap-2.5">
                       <Icon name="package" className="h-5 w-5 text-chocolate" /> My Orders
                     </span>
-                    <span className="text-xs text-dark/55">{customerOrders.length}</span>
+                    <span className="text-xs text-dark/70">{customerOrders.length}</span>
                   </Link>
                   <Link
                     to={ROUTES.WISHLIST}
@@ -167,7 +167,7 @@ export default function Account() {
                     <span className="flex items-center gap-2.5">
                       <Icon name="heart" className="h-5 w-5 text-chocolate" /> My Wishlist
                     </span>
-                    <span className="text-xs text-dark/55">{wishlistCount}</span>
+                    <span className="text-xs text-dark/70">{wishlistCount}</span>
                   </Link>
                   <Link
                     to={ROUTES.CART}
@@ -181,7 +181,7 @@ export default function Account() {
                 </nav>
               </div>
 
-              <div className="rounded-2xl border border-beige bg-white/70 p-4 text-xs leading-relaxed text-dark/65">
+              <div className="rounded-2xl border border-beige bg-white/70 p-4 text-xs leading-relaxed text-dark/70">
                 <p className="flex items-start gap-2">
                   <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-chocolate" />
                   <span>

@@ -136,7 +136,7 @@ export default function Contact() {
                       </span>
                       <div>
                         <h2 className="font-heading text-2xl font-bold text-dark">Send Us a Message</h2>
-                        <p className="mt-1 text-sm text-dark/65">
+                        <p className="mt-1 text-sm text-dark/70">
                           Fill in the form below and we&apos;ll get back to you as soon as we can.
                         </p>
                       </div>
@@ -244,57 +244,57 @@ export default function Contact() {
             <aside id="contact-details" className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
               <div className="card p-5 sm:p-6">
                 <h2 className="font-heading text-xl font-semibold text-dark">Bakery Details</h2>
-                <dl className="mt-4 space-y-4 text-sm">
-                  <div className="flex gap-3">
+                <ul className="mt-4 space-y-4 text-sm">
+                  <li className="flex gap-3">
                     <Icon name="mapPin" className="mt-0.5 h-5 w-5 shrink-0 text-chocolate" />
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-dark/50">Address</dt>
-                      <dd className="mt-0.5 text-dark/80">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Address</p>
+                      <p className="mt-0.5 text-dark/80">
                         {settings.address}
                         {settings.city ? `, ${settings.city}` : ''}
-                      </dd>
+                      </p>
                     </div>
-                  </div>
-                  <div className="flex gap-3">
+                  </li>
+                  <li className="flex gap-3">
                     <Icon name="phone" className="mt-0.5 h-5 w-5 shrink-0 text-chocolate" />
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-dark/50">Phone</dt>
-                      <dd className="mt-0.5 text-dark/80">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Phone</p>
+                      <p className="mt-0.5 text-dark/80">
                         <a href={`tel:${String(settings.phone || '').replace(/\s+/g, '')}`} className="hover:text-chocolate hover:underline">
                           {settings.phone}
                         </a>
-                      </dd>
+                      </p>
                     </div>
-                  </div>
-                  <div className="flex gap-3">
+                  </li>
+                  <li className="flex gap-3">
                     <Icon name="mail" className="mt-0.5 h-5 w-5 shrink-0 text-chocolate" />
                     <div className="min-w-0">
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-dark/50">Email</dt>
-                      <dd className="mt-0.5 break-all text-dark/80">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Email</p>
+                      <p className="mt-0.5 break-all text-dark/80">
                         <a href={`mailto:${settings.email}`} className="hover:text-chocolate hover:underline">
                           {settings.email}
                         </a>
-                      </dd>
+                      </p>
                     </div>
-                  </div>
-                  <div className="flex gap-3">
+                  </li>
+                  <li className="flex gap-3">
                     <Icon name="clock" className="mt-0.5 h-5 w-5 shrink-0 text-chocolate" />
                     <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-dark/50">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">
                         Opening Hours
-                      </dt>
-                      <dd className="mt-0.5 text-dark/80">
+                      </p>
+                      <p className="mt-0.5 text-dark/80">
                         Mon – Sat: {settings.openingHours?.weekdays}
                         <br />
                         Sunday: {settings.openingHours?.weekend}
-                      </dd>
+                      </p>
                     </div>
-                  </div>
-                </dl>
+                  </li>
+                </ul>
 
                 {socials.length > 0 ? (
                   <div className="mt-5 border-t border-beige pt-4">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-dark/50">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-dark/70">
                       Follow Us
                     </h3>
                     <div className="mt-2.5 flex flex-wrap gap-2">
@@ -311,14 +311,14 @@ export default function Contact() {
                         </a>
                       ))}
                     </div>
-                    <p className="mt-2 text-[11px] text-dark/50">Links open external social sites in a new tab.</p>
+                    <p className="mt-2 text-[11px] text-dark/70">Links open external social sites in a new tab.</p>
                   </div>
                 ) : null}
               </div>
 
               <div className="card p-5 text-sm sm:p-6">
                 <h2 className="font-heading text-lg font-semibold text-dark">Need a quick answer?</h2>
-                <p className="mt-1.5 text-xs leading-relaxed text-dark/65">
+                <p className="mt-1.5 text-xs leading-relaxed text-dark/70">
                   Many common questions about ordering, delivery and customization are answered in our FAQ.
                 </p>
                 <Link to={ROUTES.FAQ} className="btn-secondary btn-sm mt-3.5 w-full">

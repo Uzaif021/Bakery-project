@@ -73,7 +73,7 @@ export default function Wishlist() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h2 className="font-heading text-xl font-semibold text-dark">
                   Saved Items{' '}
-                  <span className="text-sm font-normal text-dark/55">
+                  <span className="text-sm font-normal text-dark/70">
                     ({count} {count === 1 ? 'item' : 'items'})
                   </span>
                 </h2>
@@ -125,7 +125,7 @@ export default function Wishlist() {
                           </span>
                           {product.previousPrice && product.previousPrice > product.price ? (
                             <>
-                              <span className="text-sm text-dark/45 line-through">
+                              <span className="text-sm text-dark/70 line-through">
                                 {formatPKR(product.previousPrice)}
                               </span>
                               <span className="pill bg-chocolate text-white">Save {discount}%</span>
@@ -134,7 +134,7 @@ export default function Wishlist() {
                         </div>
 
                         {product.customizable ? (
-                          <p className="mt-1.5 text-xs text-dark/55">
+                          <p className="mt-1.5 text-xs text-dark/70">
                             Customizable cake — choose size, flavour and message on the product page.
                           </p>
                         ) : null}
@@ -186,7 +186,7 @@ export default function Wishlist() {
                 })}
               </ul>
 
-              <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-dark/55">
+              <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-dark/70">
                 <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-chocolate" />
                 Your wishlist is stored only in this browser. Items removed from the catalog are cleaned up
                 automatically.

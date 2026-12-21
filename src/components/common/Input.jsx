@@ -76,7 +76,7 @@ const Input = forwardRef(function Input(
               *
             </span>
           ) : optionalTag ? (
-            <span className="ml-1 text-xs font-normal text-dark/50">(optional)</span>
+            <span className="ml-1 text-xs font-normal text-dark/70">(optional)</span>
           ) : null}
         </label>
       ) : null}

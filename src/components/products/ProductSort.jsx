@@ -5,7 +5,7 @@ export default function ProductSort({ value = 'featured', onChange, count, total
   const id = useId();
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-sm text-dark/65" aria-live="polite">
+      <p className="text-sm text-dark/70" aria-live="polite">
         {typeof count === 'number' ? (
           <>
             Showing <span className="font-semibold text-dark">{count}</span>

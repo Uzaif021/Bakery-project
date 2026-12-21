@@ -73,7 +73,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-beige/80 bg-white/95 shadow-soft backdrop-blur">
+      <header className="sticky top-0 z-40 bg-white/95 shadow-soft backdrop-blur xl:border-b xl:border-beige/80">
         <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-3 lg:h-[72px] lg:gap-4">
           <Link
             to={ROUTES.HOME}
@@ -167,7 +167,7 @@ export default function Navbar() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search treats…"
-                className="h-10 w-36 rounded-l-full border border-r-0 border-beige bg-cream/60 pl-4 pr-2 text-sm text-dark placeholder:text-dark/45 focus:border-chocolate focus:outline-none focus:ring-2 focus:ring-caramel/60 xl:w-48"
+                className="h-10 w-36 rounded-l-full border border-r-0 border-beige bg-cream/60 pl-4 pr-2 text-sm text-dark placeholder:text-dark/70 focus:border-chocolate focus:outline-none focus:ring-2 focus:ring-caramel/60 xl:w-48"
               />
               <button
                 type="submit"
@@ -231,9 +231,11 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+      </header>
 
-        {/* Mobile / tablet / small-laptop search bar */}
-        <div className="container-page pb-3 xl:hidden">
+      {/* Mobile / tablet / small-laptop search bar (scrolls away with the page, header stays compact) */}
+      <div className="border-b border-beige/80 bg-white pb-3 shadow-soft xl:hidden">
+        <div className="container-page">
           <form role="search" onSubmit={handleSearchSubmit} className="flex items-center">
             <label htmlFor="navbar-search-mobile" className="sr-only">
               Search products
@@ -244,7 +246,7 @@ export default function Navbar() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search cakes, bread, cookies..."
-              className="h-10 w-full min-w-0 rounded-l-full border border-r-0 border-beige bg-cream/60 pl-4 pr-2 text-sm text-dark placeholder:text-dark/45 focus:border-chocolate focus:outline-none focus:ring-2 focus:ring-caramel/60"
+              className="h-10 w-full min-w-0 rounded-l-full border border-r-0 border-beige bg-cream/60 pl-4 pr-2 text-sm text-dark placeholder:text-dark/70 focus:border-chocolate focus:outline-none focus:ring-2 focus:ring-caramel/60"
             />
             <button
               type="submit"
@@ -255,7 +257,7 @@ export default function Navbar() {
             </button>
           </form>
         </div>
-      </header>
+      </div>
 
       <MobileMenu
         open={menuOpen}

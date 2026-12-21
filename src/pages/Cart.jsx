@@ -90,7 +90,7 @@ export default function Cart() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h2 className="font-heading text-xl font-semibold text-dark">
                     Your Items{' '}
-                    <span className="text-sm font-normal text-dark/55">
+                    <span className="text-sm font-normal text-dark/70">
                       ({itemCount} {itemCount === 1 ? 'item' : 'items'})
                     </span>
                   </h2>
@@ -144,7 +144,7 @@ export default function Cart() {
                   >
                     <Icon name="chevronLeft" className="h-4 w-4" /> Continue Shopping
                   </Link>
-                  <p className="text-xs text-dark/55">
+                  <p className="text-xs text-dark/70">
                     Prices in PKR. Delivery is free on merchandise subtotal of Rs. 3,000 or more.
                   </p>
                 </div>
@@ -157,7 +157,7 @@ export default function Cart() {
               <div className="min-w-0 lg:sticky lg:top-24 lg:self-start">
                 <CartSummary />
 
-                <div className="mt-4 rounded-2xl border border-beige bg-white/70 p-4 text-xs leading-relaxed text-dark/65">
+                <div className="mt-4 rounded-2xl border border-beige bg-white/70 p-4 text-xs leading-relaxed text-dark/70">
                   <p className="flex items-start gap-2">
                     <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-chocolate" />
                     <span>

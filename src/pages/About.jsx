@@ -82,10 +82,10 @@ export default function About() {
           <div className="relative min-w-0">
             <div className="overflow-hidden rounded-[2rem] border border-beige bg-white shadow-card">
               <img
-                src="/assets/images/about-bakery.png"
+                src="/assets/images/bakery-story.jpg"
                 alt="Rustic sourdough bread, pastries and steaming coffee on a wooden bakery table"
-                width="1536"
-                height="1024"
+                width="1422"
+                height="1106"
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover aspect-[4/3]"
@@ -97,7 +97,7 @@ export default function About() {
               </span>
               <div className="leading-tight">
                 <p className="font-heading text-base font-bold text-dark">A decade of baking</p>
-                <p className="text-xs text-dark/60">Family-owned &amp; community loved</p>
+                <p className="text-xs text-dark/70">Family-owned &amp; community loved</p>
               </div>
             </div>
           </div>
@@ -175,7 +175,7 @@ export default function About() {
             <h2 id="values-heading" className="section-title mt-2">
               Our Core Values
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-dark/65 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-dark/70 sm:text-base">
               Four simple values shape every recipe we bake and every conversation we have.
             </p>
           </div>
@@ -186,7 +186,7 @@ export default function About() {
                   <Icon name={value.icon} className="h-5 w-5" />
                 </span>
                 <h3 className="mt-4 font-heading text-lg font-semibold text-dark">{value.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-dark/65">{value.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-dark/70">{value.text}</p>
               </article>
             ))}
           </div>
@@ -234,7 +234,7 @@ export default function About() {
                     </span>
                     <div className="min-w-0">
                       <p className="font-heading text-base font-semibold text-dark">{reason.title}</p>
-                      <p className="mt-1 text-xs leading-relaxed text-dark/65">{reason.text}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-dark/70">{reason.text}</p>
                     </div>
                   </div>
                 ))}

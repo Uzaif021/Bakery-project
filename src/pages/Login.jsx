@@ -83,7 +83,7 @@ export default function Login() {
           <div className="text-center">
             <p className="eyebrow">Welcome back</p>
             <h1 className="mt-2 font-heading text-3xl font-bold text-dark sm:text-4xl">Log In</h1>
-            <p className="mt-2 text-sm text-dark/65">
+            <p className="mt-2 text-sm text-dark/70">
               Sign in to your demo account to track orders and manage your profile.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-dark/60 transition hover:text-chocolate"
+                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-dark/70 transition hover:text-chocolate"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     aria-pressed={showPassword}
                   >
@@ -168,7 +168,7 @@ export default function Login() {
               </button>
             </div>
 
-            <p className="mt-5 text-center text-sm text-dark/65">
+            <p className="mt-5 text-center text-sm text-dark/70">
               New to Sweet Crumbs?{' '}
               <Link
                 to={ROUTES.SIGNUP}
@@ -180,7 +180,7 @@ export default function Login() {
             </p>
           </div>
 
-          <p className="mt-5 text-center text-xs text-dark/55">
+          <p className="mt-5 text-center text-xs text-dark/70">
             <Link to={ROUTES.HOME} className="inline-flex items-center gap-1.5 font-semibold text-chocolate hover:underline">
               <Icon name="chevronLeft" className="h-3.5 w-3.5" /> Back to storefront
             </Link>

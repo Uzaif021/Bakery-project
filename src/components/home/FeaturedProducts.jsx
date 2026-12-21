@@ -33,7 +33,7 @@ export default function FeaturedProducts({ onQuickView }) {
             <h2 id="featured-products-heading" className="section-title mt-2">
               Featured Products
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dark/65 sm:text-base">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dark/70 sm:text-base">
               Fresh arrivals and baker&apos;s picks — a rotating collection of our favourite bakes and new
               seasonal creations.
             </p>

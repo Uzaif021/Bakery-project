@@ -90,7 +90,7 @@ export default function FAQ() {
                 </div>
               </div>
 
-              <p className="mt-4 text-xs text-dark/55" aria-live="polite">
+              <p className="mt-4 text-xs text-dark/70" aria-live="polite">
                 Showing {filtered.length} of {faqEntries.length}{' '}
                 {faqEntries.length === 1 ? 'question' : 'questions'}
                 {category !== 'All' ? ` in ${category}` : ''}
@@ -105,7 +105,7 @@ export default function FAQ() {
                   <h2 className="mt-3 font-heading text-xl font-semibold text-dark">
                     No questions match your search
                   </h2>
-                  <p className="mx-auto mt-1 max-w-md text-sm text-dark/65">
+                  <p className="mx-auto mt-1 max-w-md text-sm text-dark/70">
                     Try a different keyword or category, or reach out to our team directly.
                   </p>
                   <div className="mt-5 flex flex-wrap justify-center gap-2.5">
@@ -146,7 +146,7 @@ export default function FAQ() {
                   <Icon name="mail" className="h-5 w-5" />
                 </span>
                 <h2 className="mt-3 font-heading text-xl font-semibold text-dark">Still have a question?</h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-dark/65">
+                <p className="mt-1.5 text-sm leading-relaxed text-dark/70">
                   Send us a message through the contact form and we&apos;ll point you in the right direction.
                 </p>
                 <Link to={ROUTES.CONTACT} className="btn-primary mt-4 w-full">
@@ -157,7 +157,7 @@ export default function FAQ() {
                 </Link>
               </div>
 
-              <div className="rounded-2xl border border-beige bg-white/70 p-4 text-xs leading-relaxed text-dark/65">
+              <div className="rounded-2xl border border-beige bg-white/70 p-4 text-xs leading-relaxed text-dark/70">
                 <p className="flex items-start gap-2">
                   <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-chocolate" />
                   <span>

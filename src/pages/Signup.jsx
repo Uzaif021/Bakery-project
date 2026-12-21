@@ -82,7 +82,7 @@ export default function Signup() {
           <div className="text-center">
             <p className="eyebrow">Join us</p>
             <h1 className="mt-2 font-heading text-3xl font-bold text-dark sm:text-4xl">Create Account</h1>
-            <p className="mt-2 text-sm text-dark/65">
+            <p className="mt-2 text-sm text-dark/70">
               Create a free demo account to keep track of your orders and saved treats.
             </p>
           </div>
@@ -147,7 +147,7 @@ export default function Signup() {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-dark/60 transition hover:text-chocolate"
+                    className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-dark/70 transition hover:text-chocolate"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                     aria-pressed={showPassword}
                   >
@@ -182,7 +182,7 @@ export default function Signup() {
               </Button>
             </form>
 
-            <p className="mt-5 text-center text-sm text-dark/65">
+            <p className="mt-5 text-center text-sm text-dark/70">
               Already have an account?{' '}
               <Link
                 to={ROUTES.LOGIN}
@@ -194,7 +194,7 @@ export default function Signup() {
             </p>
           </div>
 
-          <p className="mt-5 text-center text-xs text-dark/55">
+          <p className="mt-5 text-center text-xs text-dark/70">
             <Link to={ROUTES.HOME} className="inline-flex items-center gap-1.5 font-semibold text-chocolate hover:underline">
               <Icon name="chevronLeft" className="h-3.5 w-3.5" /> Back to storefront
             </Link>

@@ -221,6 +221,7 @@ export default function Shop() {
 
             {/* Results */}
             <div className="min-w-0">
+              <h2 className="sr-only">Products</h2>
               <div className="card p-4 sm:p-5">
                 <form role="search" onSubmit={handleSearchSubmit} className="flex flex-col gap-2 sm:flex-row">
                   <label htmlFor="shop-search" className="sr-only">
@@ -247,7 +248,7 @@ export default function Shop() {
                           clearSearch();
                         }}
                         aria-label="Clear search"
-                        className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-dark/50 transition hover:bg-cream hover:text-dark"
+                        className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-dark/70 transition hover:bg-cream hover:text-dark"
                       >
                         <Icon name="close" className="h-4 w-4" />
                       </button>
@@ -260,7 +261,7 @@ export default function Shop() {
 
                 {activeChips.length > 0 ? (
                   <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-beige pt-3">
-                    <span className="text-xs font-medium text-dark/55">Active:</span>
+                    <span className="text-xs font-medium text-dark/70">Active:</span>
                     {activeChips.map((chip) => (
                       <button
                         key={chip.key}
@@ -291,7 +292,7 @@ export default function Shop() {
                 <ProductSort value={sort} onChange={handleSortChange} count={filtered.length} total={products.length} />
 
                 <div className="flex items-center justify-between gap-2 sm:justify-end">
-                  <span className="text-xs font-medium text-dark/60 lg:hidden">
+                  <span className="text-xs font-medium text-dark/70 lg:hidden">
                     {filtered.length} {filtered.length === 1 ? 'result' : 'results'}
                   </span>
                   <div
@@ -305,7 +306,7 @@ export default function Shop() {
                       aria-pressed={view === 'grid'}
                       aria-label="Grid view"
                       className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition ${
-                        view === 'grid' ? 'bg-chocolate text-white' : 'text-dark/60 hover:bg-cream hover:text-chocolate'
+                        view === 'grid' ? 'bg-chocolate text-white' : 'text-dark/70 hover:bg-cream hover:text-chocolate'
                       }`}
                     >
                       <Icon name="grid" className="h-4 w-4" />
@@ -316,7 +317,7 @@ export default function Shop() {
                       aria-pressed={view === 'list'}
                       aria-label="List view"
                       className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition ${
-                        view === 'list' ? 'bg-chocolate text-white' : 'text-dark/60 hover:bg-cream hover:text-chocolate'
+                        view === 'list' ? 'bg-chocolate text-white' : 'text-dark/70 hover:bg-cream hover:text-chocolate'
                       }`}
                     >
                       <Icon name="list" className="h-4 w-4" />
@@ -357,7 +358,7 @@ export default function Shop() {
               />
 
               {filtered.length > 0 ? (
-                <p className="mt-4 text-center text-xs text-dark/50" aria-live="polite">
+                <p className="mt-4 text-center text-xs text-dark/70" aria-live="polite">
                   Showing {visible.length} of {filtered.length} {filtered.length === 1 ? 'product' : 'products'}
                   {visibleCount > SHOP_PAGE_SIZE ? ' — load more to see additional items' : ''}
                 </p>

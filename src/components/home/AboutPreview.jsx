@@ -15,10 +15,10 @@ export default function AboutPreview() {
         <div className="relative order-2 lg:order-1">
           <div className="overflow-hidden rounded-[2rem] border border-beige bg-cream shadow-card">
             <img
-              src="/assets/images/bakery-story.png"
+              src="/assets/images/bakery-story.jpg"
               alt="Rustic sourdough bread, pastries and steaming coffee on a wooden bakery table"
-              width="1536"
-              height="1024"
+              width="1422"
+              height="1106"
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover aspect-[4/3]"
@@ -30,7 +30,7 @@ export default function AboutPreview() {
             </span>
             <div className="leading-tight">
               <p className="font-heading text-base font-bold text-dark">A decade of baking</p>
-              <p className="text-xs text-dark/60">Family-owned &amp; community loved</p>
+              <p className="text-xs text-dark/70">Family-owned &amp; community loved</p>
             </div>
           </div>
         </div>

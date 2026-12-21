@@ -52,7 +52,7 @@ export default function QuickViewModal({ product, onClose }) {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className={`pill ${stockStyles[stockStatus]}`}>{getStockStatusLabel(stockStatus)}</span>
             {product.customizable ? <span className="pill bg-caramel/40 text-dark">Customizable</span> : null}
-            <span className="text-xs text-dark/50">SKU: {product.sku}</span>
+            <span className="text-xs text-dark/70">SKU: {product.sku}</span>
           </div>
         </div>
 
@@ -61,14 +61,14 @@ export default function QuickViewModal({ product, onClose }) {
           <h3 className="mt-1 font-heading text-2xl font-bold leading-tight text-dark">{product.name}</h3>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <StarRating rating={product.rating} />
-            <span className="text-xs text-dark/50">({product.rating.toFixed(1)} rating)</span>
+            <span className="text-xs text-dark/70">({product.rating.toFixed(1)} rating)</span>
           </div>
 
           <div className="mt-3 flex flex-wrap items-baseline gap-2">
             <span className="font-heading text-2xl font-bold text-chocolate">{formatPKR(product.price)}</span>
             {product.previousPrice && product.previousPrice > product.price ? (
               <>
-                <span className="text-sm text-dark/45 line-through">{formatPKR(product.previousPrice)}</span>
+                <span className="text-sm text-dark/70 line-through">{formatPKR(product.previousPrice)}</span>
                 <span className="pill bg-chocolate text-white">Save {discount}%</span>
               </>
             ) : null}

@@ -38,7 +38,7 @@ export default function CartSummary({
       className={`card p-5 ${compact ? '' : 'sm:p-6'}`}
     >
       <h2 className="font-heading text-xl font-semibold text-dark">Order Summary</h2>
-      <p className="mt-1 text-xs text-dark/55">
+      <p className="mt-1 text-xs text-dark/70">
         {itemCount} {itemCount === 1 ? 'item' : 'items'} in your cart
       </p>
 
@@ -84,7 +84,7 @@ export default function CartSummary({
           <dt className="text-dark/70">
             Discount
             {appliedCoupon ? (
-              <span className="ml-1.5 text-xs text-dark/50">
+              <span className="ml-1.5 text-xs text-dark/70">
                 ({appliedCoupon.code} · {appliedCoupon.discountPercent}%)
               </span>
             ) : null}
@@ -154,7 +154,7 @@ export default function CartSummary({
             </button>
           )}
           {!checkoutAllowed ? (
-            <p id="checkout-disabled-reason" className="mt-2 text-center text-xs text-dark/60">
+            <p id="checkout-disabled-reason" className="mt-2 text-center text-xs text-dark/70">
               Fix the items flagged above to continue to checkout.
             </p>
           ) : null}

@@ -21,7 +21,7 @@ export default function OrderSummary() {
           Edit cart
         </Link>
       </div>
-      <p className="mt-1 text-xs text-dark/55">
+      <p className="mt-1 text-xs text-dark/70">
         {itemCount} {itemCount === 1 ? 'item' : 'items'} · prices in PKR
       </p>
 
@@ -35,11 +35,11 @@ export default function OrderSummary() {
             />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium leading-snug text-dark">{line.product.name}</p>
-              <p className="mt-0.5 text-xs text-dark/60">
+              <p className="mt-0.5 text-xs text-dark/70">
                 {formatPKR(line.unitPrice)} × {line.quantity}
               </p>
               {line.customization ? (
-                <p className="mt-1 text-[11px] leading-relaxed text-dark/55">
+                <p className="mt-1 text-[11px] leading-relaxed text-dark/70">
                   {line.customization.size} · {line.customization.flavor} · {line.customization.cream}
                   {line.customization.message ? ` · “${line.customization.message}”` : ''}
                   {line.customization.specialInstructions
@@ -62,7 +62,7 @@ export default function OrderSummary() {
           <dt className="text-dark/70">
             Discount
             {appliedCoupon ? (
-              <span className="ml-1 text-xs text-dark/50">({appliedCoupon.code})</span>
+              <span className="ml-1 text-xs text-dark/70">({appliedCoupon.code})</span>
             ) : null}
           </dt>
           <dd className={`font-medium ${discount > 0 ? 'text-emerald-700' : 'text-dark'}`}>
@@ -85,7 +85,7 @@ export default function OrderSummary() {
         </div>
       </dl>
 
-      <p className="mt-4 flex items-start gap-2 rounded-xl bg-cream/70 px-3.5 py-2.5 text-xs leading-relaxed text-dark/65">
+      <p className="mt-4 flex items-start gap-2 rounded-xl bg-cream/70 px-3.5 py-2.5 text-xs leading-relaxed text-dark/70">
         <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-chocolate" />
         <span>Delivery is free when the merchandise subtotal is Rs. 3,000 or more, before discounts.</span>
       </p>

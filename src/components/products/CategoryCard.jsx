@@ -42,7 +42,6 @@ export default function CategoryCard({
           ? 'border border-white/15 bg-white/10 shadow-soft backdrop-blur-sm hover:border-caramel/60 hover:bg-white/15 hover:shadow-card'
           : 'card hover:border-caramel hover:shadow-card'
       } ${compact ? 'p-4' : 'p-5 sm:p-6'} ${className}`}
-      aria-label={`${category.name} — ${count} ${count === 1 ? 'product' : 'products'}`}
     >
       <span
         className={`inline-flex shrink-0 items-center justify-center rounded-2xl bg-cream text-chocolate transition group-hover:bg-caramel/40 ${
@@ -60,7 +59,7 @@ export default function CategoryCard({
       </h3>
       <p
         className={`mt-1.5 line-clamp-2 text-xs leading-relaxed ${
-          isGlass ? 'text-cream/80' : 'text-dark/60'
+          isGlass ? 'text-cream/80' : 'text-dark/70'
         } ${compact ? 'min-h-[2rem]' : 'text-sm min-h-[2.5rem]'}`}
       >
         {category.description}
@@ -73,7 +72,7 @@ export default function CategoryCard({
         <span className={`pill !px-2.5 ${isGlass ? 'bg-white/10 text-cream/90' : 'bg-cream'}`}>
           {count} {count === 1 ? 'item' : 'items'}
         </span>
-        <span className="inline-flex items-center gap-1 opacity-80 transition group-hover:opacity-100">
+        <span className="inline-flex items-center gap-1">
           Explore
           <Icon name="arrowRight" className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
         </span>

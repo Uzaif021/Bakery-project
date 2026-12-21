@@ -23,7 +23,7 @@ export default function BestSellers({ onQuickView }) {
             <h2 id="home-bestsellers-heading" className="section-title mt-2">
               Best Sellers
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dark/65 sm:text-base">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dark/70 sm:text-base">
               The treats our customers keep coming back for — baked in small batches and gone by evening.
             </p>
           </div>

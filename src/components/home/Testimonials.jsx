@@ -43,7 +43,7 @@ export default function Testimonials() {
                 </span>
                 <span className="leading-tight">
                   <span className="block text-sm font-semibold text-dark">{item.name}</span>
-                  <span className="block text-xs text-dark/55">{item.location} · Sample review</span>
+                  <span className="block text-xs text-dark/70">{item.location} · Sample review</span>
                 </span>
               </figcaption>
             </figure>

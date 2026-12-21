@@ -32,10 +32,11 @@ export default function Categories() {
           {categories.length === 0 ? (
             <div className="card px-6 py-12 text-center">
               <h2 className="font-heading text-xl font-semibold text-dark">No categories yet</h2>
-              <p className="mt-2 text-sm text-dark/65">Categories added in the admin panel will appear here.</p>
+              <p className="mt-2 text-sm text-dark/70">Categories added in the admin panel will appear here.</p>
             </div>
           ) : (
             <>
+              <h2 className="sr-only">All categories</h2>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {categoriesWithProducts.map((category) => (
                   <CategoryCard
@@ -50,7 +51,7 @@ export default function Categories() {
               {emptyCategories.length > 0 ? (
                 <div className="mt-10">
                   <h2 className="font-heading text-lg font-semibold text-dark">More categories</h2>
-                  <p className="mt-1 text-sm text-dark/60">
+                  <p className="mt-1 text-sm text-dark/70">
                     These categories do not have any products available right now.
                   </p>
                   <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -79,12 +79,12 @@ export default function ProductFilters({ categories = [], filters, facets = {}, 
             Clear filters
           </button>
         </div>
-        <p className="mt-1 text-xs text-dark/55" aria-live="polite">
+        <p className="mt-1 text-xs text-dark/70" aria-live="polite">
           {resultCount} {resultCount === 1 ? 'product matches' : 'products match'} your filters
         </p>
 
         <fieldset className="mt-5 border-t border-beige pt-4">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark/60">
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark/70">
             Categories
           </legend>
           <div className="max-h-64 space-y-2 overflow-y-auto pr-1">
@@ -100,7 +100,7 @@ export default function ProductFilters({ categories = [], filters, facets = {}, 
                   onChange={(event) => toggleCakeGroup(event.target.checked)}
                 />
                 <span>
-                  Cakes <span className="text-xs text-dark/55">(Birthday, Wedding &amp; Chocolate)</span>
+                  Cakes <span className="text-xs text-dark/70">(Birthday, Wedding &amp; Chocolate)</span>
                 </span>
               </label>
             ) : null}
@@ -119,12 +119,12 @@ export default function ProductFilters({ categories = [], filters, facets = {}, 
         </fieldset>
 
         <fieldset className="mt-5 border-t border-beige pt-4">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark/60">
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark/70">
             Price range (Rs.)
           </legend>
           <div className="flex items-center gap-2">
             <div className="min-w-0 flex-1">
-              <label htmlFor="filter-min-price" className="mb-1 block text-xs text-dark/60">
+              <label htmlFor="filter-min-price" className="mb-1 block text-xs text-dark/70">
                 Min price
               </label>
               <input
@@ -139,9 +139,9 @@ export default function ProductFilters({ categories = [], filters, facets = {}, 
                 className="field-input !px-3 !py-2"
               />
             </div>
-            <span className="mt-5 text-dark/40">–</span>
+            <span className="mt-5 text-dark/70">–</span>
             <div className="min-w-0 flex-1">
-              <label htmlFor="filter-max-price" className="mb-1 block text-xs text-dark/60">
+              <label htmlFor="filter-max-price" className="mb-1 block text-xs text-dark/70">
                 Max price
               </label>
               <input
@@ -157,13 +157,13 @@ export default function ProductFilters({ categories = [], filters, facets = {}, 
               />
             </div>
           </div>
-          <p className="mt-1.5 text-xs text-dark/50">
+          <p className="mt-1.5 text-xs text-dark/70">
             Available range: Rs. {facets.minPrice ?? 0} – Rs. {facets.maxPrice ?? 0}
           </p>
         </fieldset>
 
         <fieldset className="mt-5 border-t border-beige pt-4">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark/60">
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-dark/70">
             Customer rating
           </legend>
           <label htmlFor="filter-rating" className="sr-only">

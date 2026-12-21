@@ -54,7 +54,7 @@ export default function Hero() {
         <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
           <div className="relative overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-card">
             <img
-              src="/assets/images/hero-chocolate-cake.png"
+              src="/assets/images/hero-chocolate-cake.jpg"
               alt="Chocolate celebration cake with berries and candles on a festive table"
               width="1323"
               height="1189"
@@ -71,7 +71,7 @@ export default function Hero() {
             </span>
             <div className="leading-tight">
               <p className="font-heading text-lg font-bold text-dark">4.9 / 5</p>
-              <p className="text-xs text-dark/60">Loved by local sweet tooths</p>
+              <p className="text-xs text-dark/70">Loved by local sweet tooths</p>
             </div>
           </div>
 

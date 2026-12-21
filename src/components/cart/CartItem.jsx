@@ -52,32 +52,32 @@ export default function CartItem({ line, onUpdateQuantity, onRemove }) {
             </h3>
 
             <p className="mt-1.5 text-sm text-dark/70">
-              {formatPKR(unitPrice)} <span className="text-xs text-dark/45">each</span>
+              {formatPKR(unitPrice)} <span className="text-xs text-dark/70">each</span>
             </p>
 
             {customization ? (
               <dl className="mt-2.5 grid grid-cols-1 gap-x-4 gap-y-1 rounded-xl bg-cream/70 px-3 py-2 text-xs text-dark/75 sm:grid-cols-2">
                 <div className="flex gap-1">
-                  <dt className="font-semibold text-dark/60">Size:</dt>
+                  <dt className="font-semibold text-dark/70">Size:</dt>
                   <dd>{customization.size}</dd>
                 </div>
                 <div className="flex gap-1">
-                  <dt className="font-semibold text-dark/60">Flavor:</dt>
+                  <dt className="font-semibold text-dark/70">Flavor:</dt>
                   <dd>{customization.flavor}</dd>
                 </div>
                 <div className="flex gap-1">
-                  <dt className="font-semibold text-dark/60">Cream:</dt>
+                  <dt className="font-semibold text-dark/70">Cream:</dt>
                   <dd>{customization.cream}</dd>
                 </div>
                 {customization.message ? (
                   <div className="flex gap-1 sm:col-span-2">
-                    <dt className="font-semibold text-dark/60">Message:</dt>
+                    <dt className="font-semibold text-dark/70">Message:</dt>
                     <dd className="break-words">&ldquo;{customization.message}&rdquo;</dd>
                   </div>
                 ) : null}
                 {customization.specialInstructions ? (
                   <div className="flex gap-1 sm:col-span-2">
-                    <dt className="shrink-0 font-semibold text-dark/60">Instructions:</dt>
+                    <dt className="shrink-0 font-semibold text-dark/70">Instructions:</dt>
                     <dd className="break-words">{customization.specialInstructions}</dd>
                   </div>
                 ) : null}
@@ -136,7 +136,7 @@ export default function CartItem({ line, onUpdateQuantity, onRemove }) {
                   <Icon name="plus" className="h-4 w-4" />
                 </button>
               </div>
-              <span className="text-[11px] text-dark/50">
+              <span className="text-[11px] text-dark/70">
                 {max > 0 ? `Max ${max} available` : 'Out of stock'}
               </span>
             </div>

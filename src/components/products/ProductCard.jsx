@@ -10,6 +10,7 @@ import {
   getStockStatusLabel,
   isProductPurchasable,
 } from '../../utils/catalog.js';
+import { CAKE_CATEGORY_IDS } from '../../utils/constants.js';
 
 const STOCK_STYLES = {
   in_stock: 'text-emerald-700 bg-emerald-50',
@@ -27,6 +28,9 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
   if (!product) return null;
 
   const category = categories.find((c) => c.id === product.categoryId);
+  const categoryLabel = CAKE_CATEGORY_IDS.includes(product.categoryId)
+    ? 'Cake'
+    : category?.name || 'Bakery';
   const discount = getDiscountPercent(product.previousPrice, product.price);
   const stockStatus = getProductStockStatus(product);
   const purchasable = isProductPurchasable(product);
@@ -77,15 +81,19 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <p className="eyebrow">{category?.name || 'Bakery'}</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="eyebrow">{categoryLabel}</p>
+            <span className={`pill shrink-0 ${STOCK_STYLES[stockStatus]}`}>
+              {getStockStatusLabel(stockStatus)}
+            </span>
+          </div>
           <h3 className="mt-1 font-heading text-lg font-semibold text-dark sm:text-xl">
             <Link to={detailPath} className="transition hover:text-chocolate">
               {product.name}
             </Link>
           </h3>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <div className="mt-1.5">
             <StarRating rating={product.rating} />
-            <span className={`pill ${STOCK_STYLES[stockStatus]}`}>{getStockStatusLabel(stockStatus)}</span>
           </div>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-dark/70">{product.description}</p>
 
@@ -93,27 +101,20 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
             <div className="flex items-baseline gap-2">
               <span className="font-heading text-xl font-bold text-chocolate">{formatPKR(product.price)}</span>
               {product.previousPrice && product.previousPrice > product.price ? (
-                <span className="text-sm text-dark/45 line-through">{formatPKR(product.previousPrice)}</span>
+                <span className="text-sm text-dark/70 line-through">{formatPKR(product.previousPrice)}</span>
               ) : null}
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {purchasable ? (
-                <button
-                  type="button"
-                  onClick={handleAdd}
-                  className="btn-primary btn-sm"
-                  aria-label={
-                    product.customizable
-                      ? `Choose options for ${product.name}`
-                      : `Add ${product.name} to cart`
-                  }
-                >
+                <button type="button" onClick={handleAdd} className="btn-primary btn-sm">
                   <Icon name="cart" className="h-4 w-4" />
                   {product.customizable ? 'Choose Options' : 'Add to Cart'}
+                  <span className="sr-only"> for {product.name}</span>
                 </button>
               ) : (
-                <button type="button" className="btn-primary btn-sm" disabled aria-label={`${product.name} is out of stock`}>
+                <button type="button" className="btn-primary btn-sm" disabled>
                   Out of Stock
+                  <span className="sr-only"> for {product.name}</span>
                 </button>
               )}
               {onQuickView ? (
@@ -172,12 +173,19 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
       </div>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-          <p className="eyebrow truncate text-[10px] tracking-[0.15em] sm:text-xs sm:tracking-[0.2em]">
-            {category?.name || 'Bakery'}
+        <div className="flex items-center justify-between gap-1 min-[380px]:gap-1.5 sm:gap-2">
+          <p className="eyebrow whitespace-nowrap text-[9px] leading-snug tracking-[0.06em] min-[380px]:text-[10px] min-[380px]:tracking-[0.12em] sm:text-xs sm:tracking-[0.2em] lg:text-[10px] lg:tracking-[0.12em] xl:text-xs xl:tracking-[0.2em]">
+            {product.categoryId === 'cat-fresh-bread' ? (
+              <>
+                <span className="min-[340px]:hidden">Bread</span>
+                <span className="hidden min-[340px]:inline">Fresh Bread</span>
+              </>
+            ) : (
+              categoryLabel
+            )}
           </p>
           <span
-            className={`pill shrink-0 !px-1.5 !py-0.5 !text-[9px] sm:!px-2 sm:!text-[10px] ${STOCK_STYLES[stockStatus]}`}
+            className={`pill shrink-0 !px-1 !py-0.5 !text-[9px] min-[380px]:!px-1.5 sm:!px-2 sm:!text-[10px] lg:!px-1.5 lg:!text-[9px] xl:!px-2 xl:!text-[10px] ${STOCK_STYLES[stockStatus]}`}
           >
             {getStockStatusLabel(stockStatus)}
           </span>
@@ -193,7 +201,7 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
           <StarRating rating={product.rating} />
         </div>
 
-        <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-dark/65 sm:block">
+        <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-dark/70 sm:block">
           {product.description}
         </p>
 
@@ -202,7 +210,7 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
             {formatPKR(product.price)}
           </span>
           {product.previousPrice && product.previousPrice > product.price ? (
-            <span className="text-xs text-dark/45 line-through sm:text-sm">
+            <span className="text-xs text-dark/70 line-through sm:text-sm">
               {formatPKR(product.previousPrice)}
             </span>
           ) : null}
@@ -214,19 +222,19 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
               type="button"
               onClick={handleAdd}
               className="btn-primary w-full !px-2.5 !py-2 !text-[11px] sm:!px-5 sm:!py-2.5 sm:!text-sm"
-              aria-label={product.customizable ? `Choose options for ${product.name}` : `Add ${product.name} to cart`}
             >
               <Icon name="cart" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               {product.customizable ? 'Choose Options' : 'Add to Cart'}
+              <span className="sr-only"> for {product.name}</span>
             </button>
           ) : (
             <button
               type="button"
               className="btn-primary w-full !px-2.5 !py-2 !text-[11px] sm:!px-5 sm:!py-2.5 sm:!text-sm"
               disabled
-              aria-label={`${product.name} is out of stock`}
             >
               <Icon name="cart" className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" /> Out of Stock
+              <span className="sr-only"> for {product.name}</span>
             </button>
           )}
           {onQuickView ? (

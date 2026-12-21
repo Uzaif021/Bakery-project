@@ -14,7 +14,7 @@ import { DEMO_DISCLOSURES, ROUTES } from '../utils/constants.js';
 function DetailRow({ label, children }) {
   return (
     <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-3">
-      <dt className="w-36 shrink-0 text-xs font-semibold uppercase tracking-wider text-dark/50">{label}</dt>
+      <dt className="w-36 shrink-0 text-xs font-semibold uppercase tracking-wider text-dark/70">{label}</dt>
       <dd className="text-sm text-dark/80">{children}</dd>
     </div>
   );
@@ -97,7 +97,7 @@ export default function OrderSuccess() {
             <div className="card p-5 sm:p-6">
               <h2 className="font-heading text-xl font-semibold text-dark">
                 Order Items{' '}
-                <span className="text-sm font-normal text-dark/55">
+                <span className="text-sm font-normal text-dark/70">
                   ({order.items.reduce((sum, i) => sum + i.quantity, 0)}{' '}
                   {order.items.reduce((sum, i) => sum + i.quantity, 0) === 1 ? 'item' : 'items'})
                 </span>
@@ -114,7 +114,7 @@ export default function OrderSuccess() {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-dark">{item.name}</p>
                       {item.categoryName ? (
-                        <p className="mt-0.5 text-xs text-dark/50">{item.categoryName}</p>
+                        <p className="mt-0.5 text-xs text-dark/70">{item.categoryName}</p>
                       ) : null}
                       {item.customization ? (
                         <p className="mt-1 rounded-lg bg-cream/70 px-2.5 py-1.5 text-[11px] leading-relaxed text-dark/70">
@@ -134,7 +134,7 @@ export default function OrderSuccess() {
                           ) : null}
                         </p>
                       ) : null}
-                      <p className="mt-1 text-xs text-dark/60">
+                      <p className="mt-1 text-xs text-dark/70">
                         {formatPKR(item.unitPrice)} × {item.quantity}
                       </p>
                     </div>
@@ -151,9 +151,9 @@ export default function OrderSuccess() {
                 <DetailRow label="Customer">
                   {order.customer.fullName}
                   <br />
-                  <span className="text-xs text-dark/60">{order.customer.email}</span>
+                  <span className="text-xs text-dark/70">{order.customer.email}</span>
                   <br />
-                  <span className="text-xs text-dark/60">{order.customer.phone}</span>
+                  <span className="text-xs text-dark/70">{order.customer.phone}</span>
                 </DetailRow>
                 <DetailRow label="Delivery address">
                   {order.customer.address}, {order.customer.city} {order.customer.postalCode}
@@ -167,7 +167,7 @@ export default function OrderSuccess() {
                 <DetailRow label="Payment method">
                   {order.paymentMethod}
                   {order.couponCode ? (
-                    <span className="ml-2 text-xs text-dark/55">Coupon: {order.couponCode}</span>
+                    <span className="ml-2 text-xs text-dark/70">Coupon: {order.couponCode}</span>
                   ) : null}
                 </DetailRow>
                 <DetailRow label="Status">
@@ -190,7 +190,7 @@ export default function OrderSuccess() {
                   <dt className="text-dark/70">
                     Discount
                     {order.couponCode ? (
-                      <span className="ml-1 text-xs text-dark/50">({order.couponCode})</span>
+                      <span className="ml-1 text-xs text-dark/70">({order.couponCode})</span>
                     ) : null}
                   </dt>
                   <dd className={`font-medium ${order.discount > 0 ? 'text-emerald-700' : 'text-dark'}`}>
@@ -240,7 +240,7 @@ export default function OrderSuccess() {
             </div>
 
             {!currentUser ? (
-              <p className="flex items-start gap-2 rounded-2xl border border-beige bg-white/70 px-4 py-3 text-xs leading-relaxed text-dark/60">
+              <p className="flex items-start gap-2 rounded-2xl border border-beige bg-white/70 px-4 py-3 text-xs leading-relaxed text-dark/70">
                 <Icon name="info" className="mt-0.5 h-4 w-4 shrink-0 text-chocolate" />
                 <span>
                   This was a guest order, so it isn&apos;t linked to any account. The admin can still see and
