@@ -29,7 +29,7 @@ No environment variables, API keys, `.env` files, or external services are neede
 
 | Role     | Email                       | Password   | Notes                                                    |
 | -------- | --------------------------- | ---------- | -------------------------------------------------------- |
-| Admin    | `admin@sweetcrumbs.example` | `Admin@123`| Admin panel at `/admin/login` → `/admin/dashboard`       |
+
 | Customer | `ayesha@example.com`        | `Demo@123` | 2 seeded orders (Delivered, Preparing)                   |
 | Customer | `hamza@example.com`         | `Demo@123` | 2 seeded orders (Delivered, Pending)                     |
 | Customer | `sana@example.com`          | `Demo@123` | 1 seeded order (Out for Delivery)                        |
