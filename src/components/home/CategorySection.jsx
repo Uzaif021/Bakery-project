@@ -26,15 +26,15 @@ export default function CategorySection() {
   });
 
   return (
-    <section className="section-pad bg-chocolate text-white" aria-labelledby="home-categories-heading">
+    <section className="py-10 sm:py-16 lg:py-20 bg-chocolate text-white" aria-labelledby="home-categories-heading">
       <div className="container-page">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
           <div>
             <p className="eyebrow !text-caramel">Find your favourite</p>
-            <h2 id="home-categories-heading" className="section-title mt-2 !text-white">
+            <h2 id="home-categories-heading" className="section-title mt-1.5 sm:mt-2 !text-white">
               Shop by Category
             </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-cream/80 sm:mt-2 sm:text-base">
               From show-stopping celebration cakes to everyday loaves, there is something freshly baked
               waiting for every craving.
             </p>
@@ -48,7 +48,7 @@ export default function CategorySection() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
           {shortcuts.map((item) => (
             <CategoryCard
               key={item.filter}

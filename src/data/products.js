@@ -16,7 +16,7 @@ function product({
   createdAt,
   customizable = false,
 }) {
-  const image = `/assets/images/products/${id.replace(/^prod-/, '')}.svg`;
+  const image = `/assets/images/products/${id.replace(/^prod-/, '')}.jpg`;
   const created = `${createdAt}T09:00:00.000Z`;
   return {
     id,

@@ -74,15 +74,15 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-beige/80 bg-white/95 shadow-soft backdrop-blur">
-        <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-[72px] lg:gap-4">
+        <div className="container-page flex h-16 items-center justify-between gap-2 sm:gap-3 lg:h-[72px] lg:gap-4">
           <Link
             to={ROUTES.HOME}
-            className="flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate"
+            className="flex min-w-0 shrink-0 items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate sm:gap-2.5"
             aria-label={`${settings.bakeryName} — home`}
           >
-            <LogoMark className="h-10 w-10 shrink-0" />
-            <span className="leading-tight">
-              <span className="block font-heading text-lg font-bold text-dark sm:text-xl">
+            <LogoMark className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
+            <span className="hidden leading-tight min-[360px]:block">
+              <span className="block font-heading text-base font-bold text-dark sm:text-xl">
                 {settings.bakeryName || 'Sweet Crumbs Bakery'}
               </span>
               <span className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-chocolate/70 sm:block">
@@ -152,11 +152,11 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
             <form
               role="search"
               onSubmit={handleSearchSubmit}
-              className="hidden items-center lg:flex"
+              className="hidden items-center xl:flex"
             >
               <label htmlFor="navbar-search" className="sr-only">
                 Search products
@@ -180,7 +180,7 @@ export default function Navbar() {
 
             <Link
               to={ROUTES.WISHLIST}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-dark/80 transition hover:bg-cream hover:text-chocolate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-dark/80 transition hover:bg-cream hover:text-chocolate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate sm:h-10 sm:w-10"
               aria-label={`Wishlist, ${wishlistCount} ${wishlistCount === 1 ? 'item' : 'items'}`}
             >
               <Icon name="heart" className="h-5 w-5" />
@@ -196,7 +196,7 @@ export default function Navbar() {
 
             <Link
               to={ROUTES.CART}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-dark/80 transition hover:bg-cream hover:text-chocolate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate"
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-dark/80 transition hover:bg-cream hover:text-chocolate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate sm:h-10 sm:w-10"
               aria-label={`Shopping cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
             >
               <Icon name="cart" className="h-5 w-5" />
@@ -222,7 +222,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-dark transition hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-dark transition hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate sm:h-10 sm:w-10 lg:hidden"
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
@@ -230,6 +230,30 @@ export default function Navbar() {
               <Icon name="menu" className="h-6 w-6" />
             </button>
           </div>
+        </div>
+
+        {/* Mobile / tablet / small-laptop search bar */}
+        <div className="container-page pb-3 xl:hidden">
+          <form role="search" onSubmit={handleSearchSubmit} className="flex items-center">
+            <label htmlFor="navbar-search-mobile" className="sr-only">
+              Search products
+            </label>
+            <input
+              id="navbar-search-mobile"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search cakes, bread, cookies..."
+              className="h-10 w-full min-w-0 rounded-l-full border border-r-0 border-beige bg-cream/60 pl-4 pr-2 text-sm text-dark placeholder:text-dark/45 focus:border-chocolate focus:outline-none focus:ring-2 focus:ring-caramel/60"
+            />
+            <button
+              type="submit"
+              className="inline-flex h-10 w-11 shrink-0 items-center justify-center rounded-r-full bg-chocolate text-white transition hover:bg-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chocolate focus-visible:ring-offset-2"
+              aria-label="Search"
+            >
+              <Icon name="search" className="h-4 w-4" />
+            </button>
+          </form>
         </div>
       </header>
 

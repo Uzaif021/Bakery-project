@@ -273,12 +273,36 @@ export function initializeLocalData(storage = createStorage()) {
  * Reads and validates a persisted store, falling back to the seed value when the key is missing,
  * corrupt, invalid, or browser storage is unavailable. Used by Context providers for initial state.
  */
+const LEGACY_PRODUCT_IMAGE = /^\/assets\/images\/products\/([a-z0-9-]+)\.svg$/;
+
+/**
+ * Replaces legacy vector seed product images stored in older localStorage data with
+ * the current photo paths, without touching admin edits or uploaded images.
+ */
+export function migrateLegacyProductImages(products) {
+  const seedById = new Map(seedProducts.map((product) => [product.id, product]));
+  return products.map((product) => {
+    const seed = seedById.get(product.id);
+    if (!seed || !Array.isArray(product.images)) return product;
+    let changed = false;
+    const images = product.images.map((img) => {
+      const match = LEGACY_PRODUCT_IMAGE.exec(img);
+      if (match && seed.images?.[0] === `/assets/images/products/${match[1]}.jpg`) {
+        changed = true;
+        return seed.images[0];
+      }
+      return img;
+    });
+    return changed ? { ...product, images } : product;
+  });
+}
+
 export function readStore(key, fallback = undefined) {
   try {
     const adapter = createStorage();
     const res = adapter.read(key);
     if (res.ok && res.found && validateStoreValue(key, res.value)) {
-      return res.value;
+      return key === STORAGE_KEYS.PRODUCTS ? migrateLegacyProductImages(res.value) : res.value;
     }
   } catch {
     // fall through to the fallback seed value

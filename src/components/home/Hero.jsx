@@ -56,11 +56,11 @@ export default function Hero() {
             <img
               src="/assets/images/hero-chocolate-cake.png"
               alt="Chocolate celebration cake with berries and candles on a festive table"
-              width="1024"
-              height="1280"
-              className="h-full w-full object-cover aspect-[4/5] sm:aspect-square lg:aspect-[4/5]"
+              width="1323"
+              height="1189"
+              className="h-full w-full object-cover aspect-[6/5]"
               loading="eager"
-              fetchPriority="high"
+              fetchpriority="high"
               decoding="async"
             />
           </div>
