@@ -37,8 +37,6 @@ No environment variables, API keys, `.env` files, or external services are neede
 - Guest order `SC-261210-F3W8` is **not** linked to any customer account; it is visible only in the
   admin Orders page. Guest orders placed via guest checkout never appear in any customer's order
   history.
-- Login, Signup and Admin Login pages include a **Fill demo credentials** button for convenience.
-  Sign in as admin from `/admin/login` (customer logins cannot open `/admin/*`).
 - The customer and admin sessions are tracked independently, so you can be signed in as a customer
   in the storefront and as the demo admin in the admin panel at the same time.
 
