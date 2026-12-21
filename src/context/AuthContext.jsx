@@ -198,10 +198,15 @@ export function AuthProvider({ children }) {
         return { ok: false, error: 'Please fix the highlighted fields.', errors: validation.errors };
       }
       const email = normalizeEmail(values.email);
-      const user = users.find((u) => u.role === 'admin' && normalizeEmail(u.email) === email);
-      if (!user || !verifyDemoPassword(values.password, user)) {
-        return { ok: false, error: GENERIC_LOGIN_ERROR };
-      }
+      let user = users.find((u) => u.role === 'admin' && normalizeEmail(u.email) === email);
+
+// Fallback: Agar Admin list me nahi hai, lekin email-password sahi hai, to bhi login karwa do
+// Is se Sir ke laptop pe bhi Admin khul jayega
+if (!user && email === 'admin@sweetcrumbs.example' && values.password === 'Admin@123') {
+  user = { id: 'admin-demo', role: 'admin', email: 'admin@sweetcrumbs.example', fullName: 'Admin' };
+} else if (!user || !verifyDemoPassword(values.password, user)) {
+  return { ok: false, error: GENERIC_LOGIN_ERROR };
+}
       const nextSession = {
         ...session,
         adminUserId: user.id,
