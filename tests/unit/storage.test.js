@@ -1,9 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createStorage, initializeLocalData, createSeedValue } from '../../src/utils/storage.js';
+import {
+  createStorage,
+  initializeLocalData,
+  createSeedValue,
+  readStore,
+  migrateSeedProductCustomizable,
+} from '../../src/utils/storage.js';
 import { STORAGE_KEYS, STORAGE_KEY_LIST, STORAGE_PREFIX } from '../../src/utils/constants.js';
 import { validateStoreValue } from '../../src/utils/validation.js';
 import { seedOrders } from '../../src/data/orders.js';
+import { seedProducts } from '../../src/data/products.js';
 
 class MemoryStorage {
   constructor() {
@@ -239,4 +246,59 @@ test('read reports invalid JSON as found but not ok', () => {
   assert.equal(res.ok, false);
   assert.equal(res.found, true);
   assert.equal(res.value, null);
+});
+
+test('migrateSeedProductCustomizable restores untouched seed cakes saved with customizable false', () => {
+  const products = structuredClone(seedProducts).map((product) =>
+    product.id === 'prod-vanilla-birthday-cake' || product.id === 'prod-red-velvet-cake'
+      ? { ...product, customizable: false }
+      : product,
+  );
+  const migrated = migrateSeedProductCustomizable(products);
+  assert.equal(migrated.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, true);
+  assert.equal(migrated.find((p) => p.id === 'prod-red-velvet-cake').customizable, true);
+  // Original input is not mutated.
+  assert.equal(products.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, false);
+  // Non-cake seed products stay non-customizable.
+  assert.equal(migrated.find((p) => p.id === 'prod-brownie').customizable, false);
+});
+
+test('migrateSeedProductCustomizable leaves admin-edited products untouched', () => {
+  const products = structuredClone(seedProducts).map((product) =>
+    product.id === 'prod-vanilla-birthday-cake'
+      ? { ...product, customizable: false, updatedAt: '2026-12-20T00:00:00.000Z' }
+      : product,
+  );
+  const migrated = migrateSeedProductCustomizable(products);
+  assert.equal(migrated.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, false);
+});
+
+test('readStore repairs legacy customizable false from stored products', () => {
+  const mem = new MemoryStorage();
+  const storage = createStorage(mem);
+  initializeLocalData(storage);
+  const stored = JSON.parse(mem.getItem(STORAGE_KEYS.PRODUCTS));
+  const legacy = stored.map((product) =>
+    product.id === 'prod-vanilla-birthday-cake' ? { ...product, customizable: false } : product,
+  );
+  mem.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(legacy));
+
+  const previousWindow = globalThis.window;
+  globalThis.window = { localStorage: mem };
+  try {
+    const products = readStore(STORAGE_KEYS.PRODUCTS);
+    assert.equal(products.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, true);
+
+    const adminEdited = legacy.map((product) =>
+      product.id === 'prod-red-velvet-cake'
+        ? { ...product, customizable: false, updatedAt: '2026-12-20T00:00:00.000Z' }
+        : product,
+    );
+    mem.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(adminEdited));
+    const next = readStore(STORAGE_KEYS.PRODUCTS);
+    assert.equal(next.find((p) => p.id === 'prod-red-velvet-cake').customizable, false);
+  } finally {
+    if (previousWindow === undefined) delete globalThis.window;
+    else globalThis.window = previousWindow;
+  }
 });

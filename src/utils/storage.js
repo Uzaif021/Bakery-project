@@ -7,6 +7,7 @@ import {
   STORAGE_DOMAIN_LABELS,
   SCHEMA_VERSION,
   SEED_VERSION,
+  CAKE_CATEGORY_IDS,
 } from './constants.js';
 import { validateStoreValue } from './validation.js';
 import { cloneDeep, safeJsonParse } from './helpers.js';
@@ -297,12 +298,33 @@ export function migrateLegacyProductImages(products) {
   });
 }
 
+const SEED_CUSTOMIZABLE_IDS = new Set(
+  seedProducts.filter((product) => product.customizable).map((product) => product.id),
+);
+
+/**
+ * Repairs untouched seed products from older localStorage data where a cake's
+ * `customizable` flag was saved as false. Admin-edited products
+ * (updatedAt differs from createdAt) are left untouched so explicit changes persist.
+ */
+export function migrateSeedProductCustomizable(products) {
+  return products.map((product) => {
+    if (!product || !SEED_CUSTOMIZABLE_IDS.has(product.id)) return product;
+    if (product.customizable !== false) return product;
+    if (product.updatedAt !== product.createdAt) return product;
+    if (!CAKE_CATEGORY_IDS.includes(product.categoryId)) return product;
+    return { ...product, customizable: true };
+  });
+}
+
 export function readStore(key, fallback = undefined) {
   try {
     const adapter = createStorage();
     const res = adapter.read(key);
     if (res.ok && res.found && validateStoreValue(key, res.value)) {
-      return key === STORAGE_KEYS.PRODUCTS ? migrateLegacyProductImages(res.value) : res.value;
+      return key === STORAGE_KEYS.PRODUCTS
+        ? migrateSeedProductCustomizable(migrateLegacyProductImages(res.value))
+        : res.value;
     }
   } catch {
     // fall through to the fallback seed value
