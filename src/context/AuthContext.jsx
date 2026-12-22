@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { STORAGE_KEYS } from '../utils/constants.js';
+import { DEMO_CREDENTIALS, STORAGE_KEYS } from '../utils/constants.js';
 import { readStore, createStorage } from '../utils/storage.js';
+import { seedUsers } from '../data/users.js';
 import {
   createDemoCredentials,
   normalizeEmail,
@@ -198,26 +199,57 @@ export function AuthProvider({ children }) {
         return { ok: false, error: 'Please fix the highlighted fields.', errors: validation.errors };
       }
       const email = normalizeEmail(values.email);
+      const isDemoAdmin =
+        email === normalizeEmail(DEMO_CREDENTIALS.admin.email) &&
+        values.password === DEMO_CREDENTIALS.admin.password;
+      let nextUsers = users;
       let user = users.find((u) => u.role === 'admin' && normalizeEmail(u.email) === email);
 
-// Fallback: Agar Admin list me nahi hai, lekin email-password sahi hai, to bhi login karwa do
-// Is se Sir ke laptop pe bhi Admin khul jayega
-if (!user && email === 'admin@sweetcrumbs.example' && values.password === 'Admin@123') {
-  user = { id: 'admin-demo', role: 'admin', email: 'admin@sweetcrumbs.example', fullName: 'Admin' };
-} else if (!user || !verifyDemoPassword(values.password, user)) {
-  return { ok: false, error: GENERIC_LOGIN_ERROR };
-}
+      // The demo admin credentials are fixed and documented. Repair a stale/corrupt local
+      // admin record or restore a missing one so the documented demo login always works.
+      if (isDemoAdmin) {
+        if (!user) {
+          const seedAdmin = seedUsers.find(
+            (u) => u.role === 'admin' && normalizeEmail(u.email) === email,
+          );
+          if (seedAdmin) {
+            user = { ...seedAdmin };
+            nextUsers = [...users, user];
+          }
+        } else if (!verifyDemoPassword(values.password, user)) {
+          user = {
+            ...user,
+            ...createDemoCredentials(DEMO_CREDENTIALS.admin.password),
+            updatedAt: new Date().toISOString(),
+          };
+          nextUsers = users.map((u) => (u.id === user.id ? user : u));
+        }
+      }
+
+      if (!user || !verifyDemoPassword(values.password, user)) {
+        return { ok: false, error: GENERIC_LOGIN_ERROR };
+      }
+
+      if (nextUsers !== users) {
+        const usersWrite = persistUsers(nextUsers);
+        if (!usersWrite.ok) return { ok: false, error: usersWrite.error };
+      }
+
       const nextSession = {
         ...session,
         adminUserId: user.id,
         updatedAt: new Date().toISOString(),
       };
       const sessionWrite = persistSession(nextSession);
-      if (!sessionWrite.ok) return { ok: false, error: sessionWrite.error };
+      if (!sessionWrite.ok) {
+        if (nextUsers !== users) persistUsers(users);
+        return { ok: false, error: sessionWrite.error };
+      }
+      if (nextUsers !== users) setUsers(nextUsers);
       setSession(nextSession);
       return { ok: true, user: stripCredentials(user) };
     },
-    [users, session, persistSession],
+    [users, session, persistUsers, persistSession],
   );
 
   const adminLogout = useCallback(() => {
