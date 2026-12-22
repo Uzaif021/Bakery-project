@@ -100,7 +100,6 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
           <div className="mt-1.5">
             <StarRating rating={product.rating} />
           </div>
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-dark/70">{product.description}</p>
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
             <div className="flex items-baseline gap-2">
@@ -206,10 +205,6 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
         <div className="mt-1.5">
           <StarRating rating={product.rating} />
         </div>
-
-        <p className="mt-2 hidden line-clamp-2 text-sm leading-relaxed text-dark/70 sm:block">
-          {product.description}
-        </p>
 
         <div className="mt-2 flex flex-wrap items-baseline gap-x-2 sm:mt-3">
           <span className="font-heading text-lg font-bold text-chocolate sm:text-xl">
