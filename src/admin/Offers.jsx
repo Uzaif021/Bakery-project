@@ -59,12 +59,7 @@ export default function Offers() {
   const [deleting, setDeleting] = useState(false);
   const formRef = useRef(null);
 
-  const sorted = [...offers].sort((a, b) => {
-    const sa = offerStatus(a, today);
-    const sb = offerStatus(b, today);
-    const rank = { active: 0, disabled: 1, expired: 2 };
-    return rank[sa] - rank[sb] || String(a.code).localeCompare(String(b.code));
-  });
+  const sorted = [...offers].sort((a, b) => String(a.code).localeCompare(String(b.code)));
 
   const openAdd = () => {
     setValues(initialOfferValues());
@@ -172,7 +167,7 @@ export default function Offers() {
         <div>
           <p className="eyebrow">Promotions</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Offers &amp; Coupons</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             Create and manage demo coupon codes. Enabled, non-expired offers can be redeemed in the cart —
             one coupon per order. Today is {todayLabel} in this browser.
           </p>
@@ -214,11 +209,11 @@ export default function Offers() {
                   </div>
                   <p className="shrink-0 font-heading text-2xl font-bold text-chocolate">
                     {offer.discountPercent}%{' '}
-                    <span className="text-xs font-medium uppercase tracking-wider text-dark/50">off</span>
+                    <span className="text-xs font-medium uppercase tracking-wider text-dark/70">off</span>
                   </p>
                 </div>
 
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-dark/65">{offer.description}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-dark/70">{offer.description}</p>
 
                 <div className="mt-4 grid gap-2 rounded-xl bg-cream/60 px-3.5 py-3 text-xs text-dark/70 sm:grid-cols-2">
                   <p>
@@ -248,10 +243,10 @@ export default function Offers() {
                         ? 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
                         : 'bg-cream text-dark/70 hover:bg-caramel/30'
                     }`}
-                    aria-label={`${offer.enabled !== false ? 'Disable' : 'Enable'} offer ${offer.code}`}
                   >
                     <Icon name={offer.enabled !== false ? 'check' : 'close'} className="h-3.5 w-3.5" />
                     {offer.enabled !== false ? 'Enabled — click to disable' : 'Disabled — click to enable'}
+                    <span className="sr-only"> for {offer.code}</span>
                   </button>
                   <button
                     type="button"
@@ -380,7 +375,7 @@ export default function Offers() {
             />
             <span>
               <span className="block text-sm font-semibold text-dark">Offer enabled</span>
-              <span className="mt-0.5 block text-xs text-dark/60">
+              <span className="mt-0.5 block text-xs text-dark/70">
                 Disabled offers are rejected in the cart with “This coupon is disabled.”
               </span>
             </span>

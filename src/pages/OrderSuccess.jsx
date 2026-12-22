@@ -110,6 +110,7 @@ export default function OrderSuccess() {
                       src={item.image}
                       alt=""
                       className="h-16 w-16 shrink-0 rounded-xl border border-beige sm:h-20 sm:w-20"
+                      sizes="(min-width: 640px) 80px, 64px"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-dark">{item.name}</p>

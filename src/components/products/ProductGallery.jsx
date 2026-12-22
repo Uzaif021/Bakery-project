@@ -17,6 +17,7 @@ export default function ProductGallery({ images = [], name = 'Product' }) {
         src={current}
         alt={`${name} — image ${Math.min(active, safeImages.length - 1) + 1} of ${safeImages.length}`}
         className="aspect-[4/3] w-full rounded-2xl border border-beige"
+        sizes="(min-width: 1024px) 600px, (min-width: 640px) 560px, 92vw"
         loading="eager"
       />
       {safeImages.length > 1 ? (
@@ -37,6 +38,7 @@ export default function ProductGallery({ images = [], name = 'Product' }) {
                 src={src}
                 alt=""
                 className="aspect-[4/3] w-20 sm:w-24"
+                sizes="96px"
               />
             </button>
           ))}

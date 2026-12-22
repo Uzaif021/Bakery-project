@@ -132,14 +132,14 @@ export default function Settings() {
         <div>
           <p className="eyebrow">Configuration</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Settings</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             Update the bakery identity, contact details, opening hours, delivery charge and social links.
             Saved changes apply immediately to the header, footer, home page, about, FAQ, contact page,
             cart and checkout.
           </p>
         </div>
         {settings.updatedAt ? (
-          <p className="shrink-0 text-xs text-dark/50">
+          <p className="shrink-0 text-xs text-dark/70">
             Last saved {formatDisplayDateTime(settings.updatedAt)}
           </p>
         ) : null}
@@ -161,7 +161,7 @@ export default function Settings() {
           <h2 id="settings-identity-heading" className="font-heading text-xl font-semibold text-dark">
             Bakery Identity
           </h2>
-          <p className="mt-1 text-xs text-dark/60">
+          <p className="mt-1 text-xs text-dark/70">
             Shown in the navbar logo, page footer and About page introduction.
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -194,7 +194,7 @@ export default function Settings() {
           <h2 id="settings-contact-heading" className="font-heading text-xl font-semibold text-dark">
             Contact &amp; Address
           </h2>
-          <p className="mt-1 text-xs text-dark/60">
+          <p className="mt-1 text-xs text-dark/70">
             Used in the footer, the Contact page and as default contact details.
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -248,7 +248,7 @@ export default function Settings() {
           <h2 id="settings-hours-heading" className="font-heading text-xl font-semibold text-dark">
             Opening Hours
           </h2>
-          <p className="mt-1 text-xs text-dark/60">
+          <p className="mt-1 text-xs text-dark/70">
             Displayed on the Contact page and in the footer (Mon – Sat and Sunday).
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -280,7 +280,7 @@ export default function Settings() {
           <h2 id="settings-delivery-heading" className="font-heading text-xl font-semibold text-dark">
             Delivery Charge
           </h2>
-          <p className="mt-1 text-xs leading-relaxed text-dark/60">
+          <p className="mt-1 text-xs leading-relaxed text-dark/70">
             Applied at checkout when the merchandise subtotal is below {formatPKR(FREE_DELIVERY_THRESHOLD)}{' '}
             before any coupon discount. Orders at or above {formatPKR(FREE_DELIVERY_THRESHOLD)} always get
             free delivery.
@@ -317,7 +317,7 @@ export default function Settings() {
           <h2 id="settings-social-heading" className="font-heading text-xl font-semibold text-dark">
             Social Media Links
           </h2>
-          <p className="mt-1 text-xs text-dark/60">
+          <p className="mt-1 text-xs text-dark/70">
             Leave a field empty to hide that icon. Links must start with http:// or https:// and open in a
             new tab.
           </p>
@@ -354,7 +354,7 @@ export default function Settings() {
           {dirty ? (
             <span className="text-xs font-medium text-amber-800">You have unsaved changes.</span>
           ) : (
-            <span className="text-xs text-dark/50">All changes are saved.</span>
+            <span className="text-xs text-dark/70">All changes are saved.</span>
           )}
         </div>
       </form>

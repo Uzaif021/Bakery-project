@@ -69,7 +69,12 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
       <article className={`card flex flex-col gap-4 p-4 transition hover:shadow-card sm:flex-row sm:gap-5 ${className}`}>
         <div className="relative w-full shrink-0 sm:w-52 lg:w-60">
           <Link to={detailPath} className="block overflow-hidden rounded-xl" tabIndex={-1} aria-hidden="true">
-            <ProductImage src={product.images?.[0]} alt={product.name} className="aspect-[4/3] w-full" />
+            <ProductImage
+              src={product.images?.[0]}
+              alt={product.name}
+              className="aspect-[4/3] w-full"
+              sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 92vw"
+            />
           </Link>
           <div className="absolute left-2 top-2 flex flex-col items-start gap-1.5">
             {discount > 0 ? (
@@ -144,6 +149,7 @@ export default function ProductCard({ product, onQuickView, layout = 'grid', cla
             src={product.images?.[0]}
             alt={product.name}
             className="aspect-[4/3] w-full"
+            sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             imgClassName="transition duration-300 group-hover:scale-[1.03]"
           />
         </Link>

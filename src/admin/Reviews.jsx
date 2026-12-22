@@ -132,7 +132,7 @@ export default function Reviews() {
         <div>
           <p className="eyebrow">Moderation</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Reviews</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             Approve, reject or delete sample demo reviews. Only approved reviews appear on the storefront
             product pages; pending and rejected reviews stay hidden from customers.
           </p>
@@ -153,7 +153,7 @@ export default function Reviews() {
                 : 'border border-beige bg-white text-dark/70 hover:border-caramel hover:text-chocolate'
             }`}
           >
-            {filter.label} <span className="opacity-75">({counts[filter.value] ?? 0})</span>
+            {filter.label} <span>({counts[filter.value] ?? 0})</span>
           </button>
         ))}
       </div>
@@ -206,7 +206,7 @@ export default function Reviews() {
             <Icon name="filter" className="h-4 w-4" /> Clear
           </button>
         </div>
-        <p className="mt-3 text-xs text-dark/55" aria-live="polite">
+        <p className="mt-3 text-xs text-dark/70" aria-live="polite">
           Showing {filtered.length} of {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}
           {hasFilters ? ' matching your filters' : ''}.
         </p>
@@ -249,6 +249,7 @@ export default function Reviews() {
                             src={product.images?.[0]}
                             alt=""
                             className="h-14 w-14 rounded-xl border border-beige"
+                            sizes="56px"
                           />
                         </Link>
                       ) : (
@@ -267,7 +268,7 @@ export default function Reviews() {
                             <Icon name={meta.icon} className="h-3 w-3" /> {meta.label}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-xs text-dark/55">
+                        <p className="mt-0.5 text-xs text-dark/70">
                           {product ? (
                             <>
                               On{' '}
@@ -286,7 +287,7 @@ export default function Reviews() {
                           · {formatDisplayDate(review.createdAt)}
                         </p>
                         <p className="mt-2 text-sm leading-relaxed text-dark/80">“{review.text}”</p>
-                        <p className="mt-1.5 text-[11px] text-dark/45">
+                        <p className="mt-1.5 text-[11px] text-dark/70">
                           Visibility:{' '}
                           {review.status === 'approved'
                             ? 'Shown on the product page'
@@ -300,7 +301,7 @@ export default function Reviews() {
                         <button
                           type="button"
                           onClick={() => handleStatusChange(review, 'approved')}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
                           aria-label={`Approve review by ${review.customerName}`}
                         >
                           <Icon name="check" className="h-4 w-4" /> Approve

@@ -158,10 +158,11 @@ export default function Inventory() {
             src={product.images?.[0]}
             alt=""
             className="h-11 w-11 shrink-0 rounded-lg border border-beige"
+            sizes="44px"
           />
           <div className="min-w-0">
             <p className="truncate font-semibold text-dark">{product.name}</p>
-            <p className="text-xs text-dark/55">
+            <p className="text-xs text-dark/70">
               {product.customizable ? 'Customizable cake' : 'Standard item'}
             </p>
           </div>
@@ -203,7 +204,7 @@ export default function Inventory() {
         <div>
           <p className="eyebrow">Stock control</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Inventory</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             Update stock quantities for any product. 0 units shows as Out of Stock; 1–5 units shows as Low
             Stock. Changes apply to the storefront and cart immediately.
           </p>
@@ -215,19 +216,19 @@ export default function Inventory() {
 
       <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">Total products</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Total products</p>
           <p className="mt-1 font-heading text-2xl font-bold text-dark">{counts.total}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">In stock (6+)</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">In stock (6+)</p>
           <p className="mt-1 font-heading text-2xl font-bold text-emerald-700">{counts.inStock}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">Low stock (1–5)</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Low stock (1–5)</p>
           <p className="mt-1 font-heading text-2xl font-bold text-amber-700">{counts.low}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">Out of stock</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Out of stock</p>
           <p className="mt-1 font-heading text-2xl font-bold text-red-700">{counts.out}</p>
         </div>
       </div>
@@ -271,7 +272,7 @@ export default function Inventory() {
             </select>
           </div>
         </div>
-        <p className="mt-3 text-xs text-dark/55" aria-live="polite">
+        <p className="mt-3 text-xs text-dark/70" aria-live="polite">
           Showing {rows.length} of {products.length} {products.length === 1 ? 'product' : 'products'}.
         </p>
       </div>

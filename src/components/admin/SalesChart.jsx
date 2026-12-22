@@ -10,7 +10,7 @@ export default function SalesChart({ data = [], title = 'Monthly Sales Overview'
           <h2 className="font-heading text-lg font-semibold text-dark">{title}</h2>
           <span className="pill bg-amber-100 text-amber-900">{DEMO_DISCLOSURES.chart}</span>
         </div>
-        <p className="mt-6 text-center text-sm text-dark/60">No sample sales points available.</p>
+        <p className="mt-6 text-center text-sm text-dark/70">No sample sales points available.</p>
       </div>
     );
   }
@@ -43,7 +43,7 @@ export default function SalesChart({ data = [], title = 'Monthly Sales Overview'
           {DEMO_DISCLOSURES.chart}
         </span>
       </div>
-      <p className="mt-1 text-xs text-dark/60">
+      <p className="mt-1 text-xs text-dark/70">
         Illustrative monthly figures for demonstration only. They are not calculated from your stored orders.
       </p>
 
@@ -108,19 +108,19 @@ export default function SalesChart({ data = [], title = 'Monthly Sales Overview'
         </svg>
       </div>
 
-      <figcaption className="mt-2 grid grid-cols-2 gap-3 border-t border-beige pt-4 text-xs text-dark/65 sm:grid-cols-3">
+      <figcaption className="mt-2 grid grid-cols-2 gap-3 border-t border-beige pt-4 text-xs text-dark/70 sm:grid-cols-3">
         <div>
-          <p className="font-semibold uppercase tracking-wide text-dark/50">Sample annual total</p>
+          <p className="font-semibold uppercase tracking-wide text-dark/70">Sample annual total</p>
           <p className="mt-0.5 font-heading text-base font-semibold text-dark">{formatPKR(total)}</p>
         </div>
         <div>
-          <p className="font-semibold uppercase tracking-wide text-dark/50">Peak sample month</p>
+          <p className="font-semibold uppercase tracking-wide text-dark/70">Peak sample month</p>
           <p className="mt-0.5 font-heading text-base font-semibold text-dark">
             {peak.month} · {formatPKR(peak.revenue)}
           </p>
         </div>
         <div className="col-span-2 sm:col-span-1">
-          <p className="font-semibold uppercase tracking-wide text-dark/50">Source</p>
+          <p className="font-semibold uppercase tracking-wide text-dark/70">Source</p>
           <p className="mt-0.5">Static demo data (sample data)</p>
         </div>
       </figcaption>

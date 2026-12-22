@@ -81,15 +81,22 @@ export default function About() {
 
           <div className="relative min-w-0">
             <div className="overflow-hidden rounded-[2rem] border border-beige bg-white shadow-card">
-              <img
-                src="/assets/images/bakery-story.jpg"
-                alt="Rustic sourdough bread, pastries and steaming coffee on a wooden bakery table"
-                width="1422"
-                height="1106"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover aspect-[4/3]"
-              />
+              <picture className="contents">
+                <source
+                  type="image/webp"
+                  srcSet="/assets/images/bakery-story-640.webp 640w, /assets/images/bakery-story-1024.webp 1024w, /assets/images/bakery-story-1280.webp 1280w"
+                  sizes="(min-width: 1024px) 600px, (min-width: 640px) 640px, 92vw"
+                />
+                <img
+                  src="/assets/images/bakery-story.jpg"
+                  alt="Rustic sourdough bread, pastries and steaming coffee on a wooden bakery table"
+                  width="1422"
+                  height="1106"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover aspect-[4/3]"
+                />
+              </picture>
             </div>
             <div className="absolute -bottom-5 left-4 hidden items-center gap-3 rounded-2xl border border-beige bg-white px-4 py-3 shadow-card sm:flex">
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-cream text-chocolate">

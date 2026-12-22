@@ -32,6 +32,7 @@ export default function OrderSummary() {
               src={line.product.images?.[0]}
               alt=""
               className="h-16 w-16 shrink-0 rounded-xl border border-beige"
+              sizes="64px"
             />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-medium leading-snug text-dark">{line.product.name}</p>

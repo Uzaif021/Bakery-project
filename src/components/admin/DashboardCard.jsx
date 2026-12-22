@@ -15,14 +15,14 @@ export default function DashboardCard({ title, value, icon = 'dashboard', hint, 
     <>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">{title}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">{title}</p>
           <p className="mt-2 truncate font-heading text-2xl font-bold text-dark sm:text-3xl">{value}</p>
         </div>
         <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${TONES[tone] || TONES.chocolate}`}>
           <Icon name={icon} className="h-5 w-5" />
         </span>
       </div>
-      {hint ? <p className="mt-3 text-xs leading-relaxed text-dark/60">{hint}</p> : null}
+      {hint ? <p className="mt-3 text-xs leading-relaxed text-dark/70">{hint}</p> : null}
       {to && linkLabel ? (
         <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-chocolate">
           {linkLabel}

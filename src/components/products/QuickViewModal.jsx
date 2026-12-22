@@ -48,6 +48,7 @@ export default function QuickViewModal({ product, onClose }) {
             src={product.images?.[0]}
             alt={product.name}
             className="aspect-[4/3] w-full rounded-2xl border border-beige"
+            sizes="(min-width: 640px) 380px, 92vw"
           />
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className={`pill ${stockStyles[stockStatus]}`}>{getStockStatusLabel(stockStatus)}</span>

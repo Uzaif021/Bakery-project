@@ -3,26 +3,27 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import StorefrontLayout from '../components/layout/StorefrontLayout.jsx';
 import AdminRoute from './AdminRoute.jsx';
 import CustomerRoute from './CustomerRoute.jsx';
-import AdminLayout from '../components/admin/AdminLayout.jsx';
 import { PageLoader } from '../components/common/Loader.jsx';
 import Home from '../pages/Home.jsx';
-import Shop from '../pages/Shop.jsx';
-import Categories from '../pages/Categories.jsx';
-import ProductDetails from '../pages/ProductDetails.jsx';
-import Cart from '../pages/Cart.jsx';
-import Checkout from '../pages/Checkout.jsx';
-import OrderSuccess from '../pages/OrderSuccess.jsx';
-import Login from '../pages/Login.jsx';
-import Signup from '../pages/Signup.jsx';
-import Account from '../pages/Account.jsx';
-import Orders from '../pages/Orders.jsx';
-import Wishlist from '../pages/Wishlist.jsx';
-import About from '../pages/About.jsx';
-import FAQ from '../pages/FAQ.jsx';
-import Contact from '../pages/Contact.jsx';
-import NotFound from '../pages/NotFound.jsx';
 
-// Admin area is code-split so storefront visitors do not download it up front (T118).
+// Route-level code splitting keeps the home page bundle lean; admin stays fully lazy (T118).
+const AdminLayout = lazy(() => import('../components/admin/AdminLayout.jsx'));
+const Shop = lazy(() => import('../pages/Shop.jsx'));
+const Categories = lazy(() => import('../pages/Categories.jsx'));
+const ProductDetails = lazy(() => import('../pages/ProductDetails.jsx'));
+const Cart = lazy(() => import('../pages/Cart.jsx'));
+const Checkout = lazy(() => import('../pages/Checkout.jsx'));
+const OrderSuccess = lazy(() => import('../pages/OrderSuccess.jsx'));
+const Login = lazy(() => import('../pages/Login.jsx'));
+const Signup = lazy(() => import('../pages/Signup.jsx'));
+const Account = lazy(() => import('../pages/Account.jsx'));
+const Orders = lazy(() => import('../pages/Orders.jsx'));
+const Wishlist = lazy(() => import('../pages/Wishlist.jsx'));
+const About = lazy(() => import('../pages/About.jsx'));
+const FAQ = lazy(() => import('../pages/FAQ.jsx'));
+const Contact = lazy(() => import('../pages/Contact.jsx'));
+const NotFound = lazy(() => import('../pages/NotFound.jsx'));
+
 const AdminLogin = lazy(() => import('../admin/AdminLogin.jsx'));
 const Dashboard = lazy(() => import('../admin/Dashboard.jsx'));
 const AdminProducts = lazy(() => import('../admin/Products.jsx'));
@@ -35,8 +36,8 @@ const AdminOffers = lazy(() => import('../admin/Offers.jsx'));
 const AdminReviews = lazy(() => import('../admin/Reviews.jsx'));
 const AdminSettings = lazy(() => import('../admin/Settings.jsx'));
 
-function Lazy({ children }) {
-  return <Suspense fallback={<PageLoader label="Loading admin…" />}>{children}</Suspense>;
+function Lazy({ children, label = 'Loading…' }) {
+  return <Suspense fallback={<PageLoader label={label} />}>{children}</Suspense>;
 }
 
 /**
@@ -49,20 +50,20 @@ export default function AppRoutes() {
     <Routes>
       <Route element={<StorefrontLayout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/shop" element={<Shop />} />
-        <Route path="/categories" element={<Categories />} />
-        <Route path="/product/:id" element={<ProductDetails />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/order-success/:orderId" element={<OrderSuccess />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        <Route path="/about" element={<Lazy><About /></Lazy>} />
+        <Route path="/shop" element={<Lazy><Shop /></Lazy>} />
+        <Route path="/categories" element={<Lazy><Categories /></Lazy>} />
+        <Route path="/product/:id" element={<Lazy><ProductDetails /></Lazy>} />
+        <Route path="/cart" element={<Lazy><Cart /></Lazy>} />
+        <Route path="/checkout" element={<Lazy><Checkout /></Lazy>} />
+        <Route path="/order-success/:orderId" element={<Lazy><OrderSuccess /></Lazy>} />
+        <Route path="/login" element={<Lazy><Login /></Lazy>} />
+        <Route path="/signup" element={<Lazy><Signup /></Lazy>} />
         <Route
           path="/account"
           element={
             <CustomerRoute>
-              <Account />
+              <Lazy><Account /></Lazy>
             </CustomerRoute>
           }
         />
@@ -70,20 +71,20 @@ export default function AppRoutes() {
           path="/account/orders"
           element={
             <CustomerRoute>
-              <Orders />
+              <Lazy><Orders /></Lazy>
             </CustomerRoute>
           }
         />
-        <Route path="/wishlist" element={<Wishlist />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="/wishlist" element={<Lazy><Wishlist /></Lazy>} />
+        <Route path="/contact" element={<Lazy><Contact /></Lazy>} />
+        <Route path="/faq" element={<Lazy><FAQ /></Lazy>} />
+        <Route path="*" element={<Lazy><NotFound /></Lazy>} />
       </Route>
 
       <Route
         path="/admin/login"
         element={
-          <Lazy>
+          <Lazy label="Loading admin…">
             <AdminLogin />
           </Lazy>
         }
@@ -93,7 +94,9 @@ export default function AppRoutes() {
         path="/admin"
         element={
           <AdminRoute>
-            <AdminLayout />
+            <Lazy label="Loading admin…">
+              <AdminLayout />
+            </Lazy>
           </AdminRoute>
         }
       >
@@ -101,7 +104,7 @@ export default function AppRoutes() {
         <Route
           path="dashboard"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <Dashboard />
             </Lazy>
           }
@@ -109,7 +112,7 @@ export default function AppRoutes() {
         <Route
           path="products"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminProducts />
             </Lazy>
           }
@@ -117,7 +120,7 @@ export default function AppRoutes() {
         <Route
           path="products/add"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <ProductAdd />
             </Lazy>
           }
@@ -125,7 +128,7 @@ export default function AppRoutes() {
         <Route
           path="categories"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminCategories />
             </Lazy>
           }
@@ -133,7 +136,7 @@ export default function AppRoutes() {
         <Route
           path="orders"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminOrders />
             </Lazy>
           }
@@ -141,7 +144,7 @@ export default function AppRoutes() {
         <Route
           path="customers"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminCustomers />
             </Lazy>
           }
@@ -149,7 +152,7 @@ export default function AppRoutes() {
         <Route
           path="inventory"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminInventory />
             </Lazy>
           }
@@ -157,7 +160,7 @@ export default function AppRoutes() {
         <Route
           path="offers"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminOffers />
             </Lazy>
           }
@@ -165,7 +168,7 @@ export default function AppRoutes() {
         <Route
           path="reviews"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminReviews />
             </Lazy>
           }
@@ -173,7 +176,7 @@ export default function AppRoutes() {
         <Route
           path="settings"
           element={
-            <Lazy>
+            <Lazy label="Loading admin…">
               <AdminSettings />
             </Lazy>
           }

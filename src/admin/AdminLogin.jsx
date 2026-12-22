@@ -144,7 +144,7 @@ export default function AdminLogin() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-dark/60 transition hover:text-chocolate"
+                  className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-dark/70 transition hover:text-chocolate"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
                 >

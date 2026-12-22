@@ -159,8 +159,8 @@ export default function Orders() {
         return (
           <div className="min-w-[11rem]">
             <p className="truncate font-medium text-dark">{order.customer.fullName}</p>
-            <p className="truncate text-xs text-dark/55">{order.customer.email}</p>
-            <p className="mt-0.5 text-[11px] text-dark/50">
+            <p className="truncate text-xs text-dark/70">{order.customer.email}</p>
+            <p className="mt-0.5 text-[11px] text-dark/70">
               {linked ? 'Linked customer account' : 'Guest checkout — no account'}
             </p>
           </div>
@@ -222,7 +222,7 @@ export default function Orders() {
         <div>
           <p className="eyebrow">Order management</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Orders</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             Demo orders stored in this browser, including clearly labeled sample orders. Update statuses
             and cancel eligible orders; changes persist locally and show in the linked customer&apos;s
             order history.
@@ -243,7 +243,7 @@ export default function Orders() {
               : 'border border-beige bg-white text-dark/70 hover:border-caramel hover:text-chocolate'
           }`}
         >
-          All orders <span className="opacity-75">({counts.all})</span>
+          All orders <span>({counts.all})</span>
         </button>
         {ORDER_STATUSES.map((status) => (
           <button
@@ -257,7 +257,7 @@ export default function Orders() {
                 : 'border border-beige bg-white text-dark/70 hover:border-caramel hover:text-chocolate'
             }`}
           >
-            {status} <span className="opacity-75">({counts[status]})</span>
+            {status} <span>({counts[status]})</span>
           </button>
         ))}
       </div>
@@ -310,7 +310,7 @@ export default function Orders() {
             <Icon name="filter" className="h-4 w-4" /> Clear
           </button>
         </div>
-        <p className="mt-3 text-xs text-dark/55" aria-live="polite">
+        <p className="mt-3 text-xs text-dark/70" aria-live="polite">
           Showing {filtered.length} of {orders.length} {orders.length === 1 ? 'order' : 'orders'}
           {hasFilters ? ' matching your filters' : ''}.
         </p>
@@ -390,7 +390,7 @@ export default function Orders() {
                   <h3 id="order-status-heading" className="font-heading text-lg font-semibold text-dark">
                     Order Status
                   </h3>
-                  <p className="mt-0.5 text-xs text-dark/60">
+                  <p className="mt-0.5 text-xs text-dark/70">
                     Current status: <OrderStatusBadge status={selectedOrder.status} className="ml-1 align-middle" />
                   </p>
                 </div>
@@ -453,10 +453,11 @@ export default function Orders() {
                         src={item.image}
                         alt=""
                         className="h-14 w-14 shrink-0 rounded-lg border border-beige"
+                        sizes="56px"
                       />
                       <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold text-dark">{item.name}</p>
-                        <p className="mt-0.5 text-xs text-dark/60">
+                        <p className="mt-0.5 text-xs text-dark/70">
                           {formatPKR(item.unitPrice)} × {item.quantity}
                           {item.categoryName ? ` · ${item.categoryName}` : ''}
                         </p>
@@ -483,11 +484,11 @@ export default function Orders() {
                 {/* Totals */}
                 <dl className="mt-4 rounded-2xl border border-beige bg-white p-4 text-sm">
                   <div className="flex justify-between gap-3 text-xs">
-                    <dt className="text-dark/60">Subtotal</dt>
+                    <dt className="text-dark/70">Subtotal</dt>
                     <dd className="text-dark">{formatPKR(selectedOrder.subtotal)}</dd>
                   </div>
                   <div className="mt-1.5 flex justify-between gap-3 text-xs">
-                    <dt className="text-dark/60">
+                    <dt className="text-dark/70">
                       Discount{selectedOrder.couponCode ? ` (${selectedOrder.couponCode})` : ''}
                     </dt>
                     <dd className={selectedOrder.discount > 0 ? 'text-emerald-700' : 'text-dark'}>
@@ -497,7 +498,7 @@ export default function Orders() {
                     </dd>
                   </div>
                   <div className="mt-1.5 flex justify-between gap-3 text-xs">
-                    <dt className="text-dark/60">Delivery charge</dt>
+                    <dt className="text-dark/70">Delivery charge</dt>
                     <dd className="text-dark">
                       {selectedOrder.deliveryCharge === 0
                         ? 'Free'
@@ -510,7 +511,7 @@ export default function Orders() {
                       {formatPKR(selectedOrder.grandTotal)}
                     </dd>
                   </div>
-                  <p className="mt-2 text-[11px] text-dark/55">
+                  <p className="mt-2 text-[11px] text-dark/70">
                     Payment method: {selectedOrder.paymentMethod}
                   </p>
                 </dl>
@@ -525,8 +526,8 @@ export default function Orders() {
                   <p className="mt-2 text-sm font-semibold text-dark">
                     {selectedOrder.customer.fullName}
                   </p>
-                  <p className="break-all text-xs text-dark/65">{selectedOrder.customer.email}</p>
-                  <p className="mt-0.5 text-xs text-dark/65">{selectedOrder.customer.phone}</p>
+                  <p className="break-all text-xs text-dark/70">{selectedOrder.customer.email}</p>
+                  <p className="mt-0.5 text-xs text-dark/70">{selectedOrder.customer.phone}</p>
 
                   <div className="mt-3 rounded-xl bg-cream/60 px-3 py-2.5">
                     {linkedCustomer(selectedOrder) ? (
@@ -534,7 +535,7 @@ export default function Orders() {
                         <p className="flex items-center gap-1.5 text-xs font-semibold text-emerald-800">
                           <Icon name="user" className="h-3.5 w-3.5" /> Linked customer account
                         </p>
-                        <p className="mt-1 text-[11px] leading-relaxed text-dark/65">
+                        <p className="mt-1 text-[11px] leading-relaxed text-dark/70">
                           {linkedCustomer(selectedOrder).fullName} ·{' '}
                           {linkedCustomer(selectedOrder).email}
                         </p>
@@ -552,7 +553,7 @@ export default function Orders() {
                         <p className="flex items-center gap-1.5 text-xs font-semibold text-dark/75">
                           <Icon name="info" className="h-3.5 w-3.5" /> Guest checkout
                         </p>
-                        <p className="mt-1 text-[11px] leading-relaxed text-dark/60">
+                        <p className="mt-1 text-[11px] leading-relaxed text-dark/70">
                           This order was placed without signing in, so it is not linked to any customer
                           account or shown in customer order history.
                         </p>
@@ -575,7 +576,7 @@ export default function Orders() {
                     {formatDisplayDate(selectedOrder.delivery.date)} · {selectedOrder.delivery.time}
                   </p>
                   {selectedOrder.delivery.notes ? (
-                    <p className="mt-2 text-xs text-dark/65">
+                    <p className="mt-2 text-xs text-dark/70">
                       <span className="font-semibold">Notes:</span> {selectedOrder.delivery.notes}
                     </p>
                   ) : null}

@@ -53,16 +53,23 @@ export default function Hero() {
 
         <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
           <div className="relative overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-card">
-            <img
-              src="/assets/images/hero-chocolate-cake.jpg"
-              alt="Chocolate celebration cake with berries and candles on a festive table"
-              width="1323"
-              height="1189"
-              className="h-full w-full object-cover aspect-[6/5]"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
+            <picture className="contents">
+              <source
+                type="image/webp"
+                srcSet="/assets/images/hero-chocolate-cake-640.webp 640w, /assets/images/hero-chocolate-cake-1024.webp 1024w, /assets/images/hero-chocolate-cake-1280.webp 1280w"
+                sizes="(min-width: 1024px) 600px, (min-width: 640px) 512px, 92vw"
+              />
+              <img
+                src="/assets/images/hero-chocolate-cake.jpg"
+                alt="Chocolate celebration cake with berries and candles on a festive table"
+                width="1323"
+                height="1189"
+                className="h-full w-full object-cover aspect-[6/5]"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
 
           <div className="absolute -bottom-4 left-3 flex items-center gap-3 rounded-2xl border border-beige bg-white/95 px-4 py-3 shadow-card backdrop-blur sm:left-6">

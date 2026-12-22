@@ -30,6 +30,7 @@ export default function CartItem({ line, onUpdateQuantity, onRemove }) {
                 src={product.images?.[0]}
                 alt=""
                 className="h-24 w-24 rounded-xl border border-beige sm:h-28 sm:w-28"
+                sizes="112px"
               />
             </Link>
           ) : (
@@ -37,6 +38,7 @@ export default function CartItem({ line, onUpdateQuantity, onRemove }) {
               src={product?.images?.[0]}
               alt={product ? `${name} (unavailable)` : 'Unavailable product'}
               className="h-24 w-24 shrink-0 rounded-xl border border-beige opacity-70 sm:h-28 sm:w-28"
+              sizes="112px"
             />
           )}
 

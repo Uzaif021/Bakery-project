@@ -45,7 +45,7 @@ export default function Dashboard() {
       render: (order) => (
         <div className="min-w-[9rem]">
           <p className="truncate font-medium text-dark">{order.customer.fullName}</p>
-          <p className="truncate text-xs text-dark/55">{order.customer.email}</p>
+          <p className="truncate text-xs text-dark/70">{order.customer.email}</p>
         </div>
       ),
     },
@@ -78,7 +78,7 @@ export default function Dashboard() {
         <div>
           <p className="eyebrow">Overview</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Dashboard</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             A live snapshot of your demo bakery computed from the products, orders and customer accounts
             stored in this browser.
           </p>
@@ -93,7 +93,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-dark/55">
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-dark/70">
         <span className="pill bg-amber-100 text-amber-900">{DEMO_DISCLOSURES.chart}</span>
         <span>
           Orders, customers and some products start as clearly labeled demo samples. The sales chart is
@@ -212,7 +212,7 @@ export default function Dashboard() {
                   <li key={product.id} className="flex items-center justify-between gap-3 px-4 py-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-dark">{product.name}</p>
-                      <p className="font-mono text-[11px] text-dark/50">{product.sku}</p>
+                      <p className="font-mono text-[11px] text-dark/70">{product.sku}</p>
                     </div>
                     <span
                       className={`pill shrink-0 ${
@@ -237,7 +237,7 @@ export default function Dashboard() {
           </h2>
           <div className="card p-5">
             {metrics.topSellingProducts.length === 0 ? (
-              <p className="text-sm text-dark/60">
+              <p className="text-sm text-dark/70">
                 No sales yet — top sellers are computed from non-cancelled demo orders.
               </p>
             ) : (
@@ -249,7 +249,7 @@ export default function Dashboard() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium text-dark">{item.name}</p>
-                      <p className="text-xs text-dark/55">
+                      <p className="text-xs text-dark/70">
                         {item.quantity} sold · {formatPKR(item.revenue)}
                       </p>
                     </div>
@@ -257,7 +257,7 @@ export default function Dashboard() {
                 ))}
               </ol>
             )}
-            <p className="mt-4 border-t border-beige pt-3 text-[11px] leading-relaxed text-dark/50">
+            <p className="mt-4 border-t border-beige pt-3 text-[11px] leading-relaxed text-dark/70">
               Based on non-cancelled demo orders stored in this browser. Cancelled orders are excluded.
             </p>
           </div>

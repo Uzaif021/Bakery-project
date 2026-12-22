@@ -64,7 +64,7 @@ export default function ProductAdd() {
           <h1 className="mt-2 font-heading text-2xl font-bold text-dark sm:text-3xl">
             {editingProduct ? `Edit ${editingProduct.name}` : 'Add Product'}
           </h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             {editingProduct
               ? `Update the product details, pricing, stock or images. SKU ${editingProduct.sku} and creation date are kept.`
               : 'Create a new product for the storefront. Required fields are marked with an asterisk.'}

@@ -8,7 +8,7 @@ export default function DataTable({ columns = [], rows = [], rowKey = (row, inde
   }
   return (
     <div className="card overflow-hidden">
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="min-w-full divide-y divide-beige text-left text-sm">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead className="bg-cream/70">
@@ -17,7 +17,7 @@ export default function DataTable({ columns = [], rows = [], rowKey = (row, inde
                 <th
                   key={col.key}
                   scope="col"
-                  className={`whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-dark/60 ${col.headerClassName || ''}`}
+                  className={`whitespace-nowrap px-4 py-3 text-xs font-semibold uppercase tracking-wider text-dark/70 ${col.headerClassName || ''}`}
                 >
                   {col.header}
                 </th>

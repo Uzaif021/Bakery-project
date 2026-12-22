@@ -119,7 +119,7 @@ export default function Categories() {
         <div>
           <p className="eyebrow">Catalog structure</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Categories</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             {categories.length} {categories.length === 1 ? 'category' : 'categories'} power the shop
             filters, the Categories page and home shortcuts. A category can only be deleted once it has no
             products.
@@ -149,19 +149,19 @@ export default function Categories() {
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="font-heading text-lg font-semibold text-dark">{category.name}</h2>
-                  <p className="mt-0.5 font-mono text-[11px] text-dark/45">{category.id}</p>
+                  <p className="mt-0.5 font-mono text-[11px] text-dark/70">{category.id}</p>
                 </div>
                 <span
                   className={`pill shrink-0 ${
                     category.productCount > 0
                       ? 'bg-cream text-chocolate'
-                      : 'bg-beige text-dark/60'
+                      : 'bg-beige text-dark/70'
                   }`}
                 >
                   {category.productCount} {category.productCount === 1 ? 'product' : 'products'}
                 </span>
               </div>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-dark/65">{category.description}</p>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-dark/70">{category.description}</p>
 
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-beige pt-3.5">
                 <Link

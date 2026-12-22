@@ -62,7 +62,7 @@ export default function AdminNavbar({ onMenuClick, title }) {
         </button>
 
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/60">Admin</p>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Admin</p>
           <h1 className="truncate font-heading text-lg font-semibold text-dark sm:text-xl">
             {title || 'Dashboard'}
           </h1>
@@ -96,11 +96,11 @@ export default function AdminNavbar({ onMenuClick, title }) {
             >
               <div className="border-b border-beige px-4 py-3">
                 <p className="font-heading text-base font-semibold text-dark">Needs attention</p>
-                <p className="text-xs text-dark/60">Live counts from local demo data</p>
+                <p className="text-xs text-dark/70">Live counts from local demo data</p>
               </div>
               <div className="max-h-80 overflow-y-auto p-2">
                 {notificationCount === 0 ? (
-                  <p className="px-3 py-6 text-center text-sm text-dark/60">
+                  <p className="px-3 py-6 text-center text-sm text-dark/70">
                     You are all caught up — no pending orders or low-stock products.
                   </p>
                 ) : (
@@ -118,7 +118,7 @@ export default function AdminNavbar({ onMenuClick, title }) {
                           <span className="block text-sm font-medium text-dark">
                             {pendingOrders.length} pending {pendingOrders.length === 1 ? 'order' : 'orders'}
                           </span>
-                          <span className="block truncate text-xs text-dark/60">
+                          <span className="block truncate text-xs text-dark/70">
                             {pendingOrders
                               .slice(0, 3)
                               .map((o) => o.id)
@@ -144,7 +144,7 @@ export default function AdminNavbar({ onMenuClick, title }) {
                             {lowStock.length} low-stock
                             {outOfStock.length > 0 ? `, ${outOfStock.length} out of stock` : ''}
                           </span>
-                          <span className="block truncate text-xs text-dark/60">
+                          <span className="block truncate text-xs text-dark/70">
                             {[...outOfStock, ...lowStock]
                               .slice(0, 3)
                               .map((p) => `${p.name} (${p.stock})`)
@@ -170,16 +170,16 @@ export default function AdminNavbar({ onMenuClick, title }) {
             aria-expanded={openPanel === 'profile'}
             aria-haspopup="true"
             aria-controls="admin-profile-menu"
-            aria-label="Admin profile menu"
           >
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-chocolate text-xs font-bold text-white">
               {initials}
             </span>
             <span className="hidden text-left leading-tight sm:block">
               <span className="block text-sm font-medium text-dark">{adminUser?.fullName || 'Admin'}</span>
-              <span className="block text-[11px] text-dark/55">{adminUser?.email || ''}</span>
+              <span className="block text-[11px] text-dark/70">{adminUser?.email || ''}</span>
             </span>
-            <Icon name="chevronDown" className="hidden h-4 w-4 text-dark/50 sm:block" />
+            <Icon name="chevronDown" className="hidden h-4 w-4 text-dark/70 sm:block" />
+            <span className="sr-only">Admin profile menu</span>
           </button>
 
           {openPanel === 'profile' ? (
@@ -189,7 +189,7 @@ export default function AdminNavbar({ onMenuClick, title }) {
             >
               <div className="px-3 py-2">
                 <p className="truncate text-sm font-medium text-dark">{adminUser?.fullName}</p>
-                <p className="truncate text-xs text-dark/60">{adminUser?.email}</p>
+                <p className="truncate text-xs text-dark/70">{adminUser?.email}</p>
               </div>
               <div className="my-1 border-t border-beige" />
               <Link

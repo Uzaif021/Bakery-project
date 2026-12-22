@@ -104,6 +104,7 @@ export default function Wishlist() {
                           src={product.images?.[0]}
                           alt=""
                           className="h-28 w-28 rounded-xl border border-beige sm:h-32 sm:w-32"
+                          sizes="(min-width: 640px) 128px, 112px"
                         />
                       </Link>
 

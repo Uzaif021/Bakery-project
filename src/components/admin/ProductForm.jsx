@@ -360,11 +360,11 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
           <h2 id="product-images-heading" className="font-heading text-xl font-semibold text-dark">
             Product Images
           </h2>
-          <span className="text-xs text-dark/55">
+          <span className="text-xs text-dark/70">
             {values.images.length} / {MAX_PRODUCT_IMAGES} images
           </span>
         </div>
-        <p className="mt-1 text-xs leading-relaxed text-dark/60">
+        <p className="mt-1 text-xs leading-relaxed text-dark/70">
           Upload a PNG, JPEG, WebP, GIF or AVIF image up to 5 MB. Images are resized and compressed in your
           browser, then saved locally with the product — nothing is uploaded to a server.
         </p>
@@ -395,7 +395,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
               )}
               {uploading ? 'Processing image…' : 'Upload Images'}
             </button>
-            <span className="text-xs text-dark/55">
+            <span className="text-xs text-dark/70">
               {values.images.length >= MAX_PRODUCT_IMAGES
                 ? 'Maximum reached — remove an image to add another.'
                 : `You can add ${MAX_PRODUCT_IMAGES - values.images.length} more.`}
@@ -419,7 +419,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
                 <Icon name="plus" className="h-4 w-4" /> Add Path
               </button>
             </div>
-            <p className="mt-1.5 text-xs text-dark/55">
+            <p className="mt-1.5 text-xs text-dark/70">
               Local paths do not use browser storage quota. Use this when uploads fail due to storage limits.
             </p>
           </div>
@@ -439,8 +439,8 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
         </div>
 
         {values.images.length === 0 ? (
-          <div className="mt-4 rounded-2xl border border-dashed border-caramel/70 bg-cream/50 px-4 py-8 text-center text-sm text-dark/60">
-            <Icon name="image" className="mx-auto h-8 w-8 text-chocolate/60" />
+          <div className="mt-4 rounded-2xl border border-dashed border-caramel/70 bg-cream/50 px-4 py-8 text-center text-sm text-dark/70">
+            <Icon name="image" className="mx-auto h-8 w-8 text-chocolate/80" />
             <p className="mt-2">No images yet. Upload at least one image for this product.</p>
           </div>
         ) : (
@@ -492,7 +492,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
             />
             <span>
               <span className="block text-sm font-semibold text-dark">Available for purchase</span>
-              <span className="mt-0.5 block text-xs text-dark/60">
+              <span className="mt-0.5 block text-xs text-dark/70">
                 Unchecked products show as unavailable and cannot be added to the cart.
               </span>
             </span>
@@ -514,7 +514,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
             />
             <span>
               <span className="block text-sm font-semibold text-dark">Customizable cake</span>
-              <span id="customizable-hint" className="mt-0.5 block text-xs text-dark/60">
+              <span id="customizable-hint" className="mt-0.5 block text-xs text-dark/70">
                 {canCustomize
                   ? 'Adds size (Small/Medium/Large), flavour, cream, message and instructions.'
                   : 'Only available for Birthday Cakes, Wedding Cakes and Chocolate Cakes.'}
@@ -532,7 +532,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
             />
             <span>
               <span className="block text-sm font-semibold text-dark">Featured product</span>
-              <span className="mt-0.5 block text-xs text-dark/60">
+              <span className="mt-0.5 block text-xs text-dark/70">
                 Prefer this product in the home page Featured Products section.
               </span>
             </span>
@@ -548,7 +548,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
             />
             <span>
               <span className="block text-sm font-semibold text-dark">Best seller</span>
-              <span className="mt-0.5 block text-xs text-dark/60">
+              <span className="mt-0.5 block text-xs text-dark/70">
                 Show this product in the home page Best Sellers section.
               </span>
             </span>
@@ -560,7 +560,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
           </p>
         ) : null}
         {isEdit ? (
-          <p className="mt-3 text-xs text-dark/55">
+          <p className="mt-3 text-xs text-dark/70">
             SKU <span className="font-mono font-semibold text-dark/70">{product.sku}</span> is preserved when
             editing.
           </p>
@@ -577,7 +577,7 @@ export default function ProductForm({ product = null, categories = [], onSubmit,
           </Button>
         ) : null}
       </div>
-      <p className="text-xs text-dark/50">Maximum file size: {Math.round(MAX_IMAGE_FILE_SIZE / (1024 * 1024))} MB per image.</p>
+      <p className="text-xs text-dark/70">Maximum file size: {Math.round(MAX_IMAGE_FILE_SIZE / (1024 * 1024))} MB per image.</p>
     </form>
   );
 }

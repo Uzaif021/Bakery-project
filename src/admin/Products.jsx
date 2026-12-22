@@ -90,10 +90,11 @@ export default function Products() {
             src={product.images?.[0]}
             alt=""
             className="h-12 w-12 shrink-0 rounded-lg border border-beige"
+            sizes="48px"
           />
           <div className="min-w-0">
             <p className="truncate font-semibold text-dark">{product.name}</p>
-            <p className="font-mono text-xs text-dark/55">{product.sku}</p>
+            <p className="font-mono text-xs text-dark/70">{product.sku}</p>
           </div>
         </div>
       ),
@@ -112,7 +113,7 @@ export default function Products() {
         <div className="whitespace-nowrap">
           <p className="font-semibold text-chocolate">{formatPKR(product.price)}</p>
           {product.previousPrice && product.previousPrice > product.price ? (
-            <p className="text-xs text-dark/45 line-through">{formatPKR(product.previousPrice)}</p>
+            <p className="text-xs text-dark/70 line-through">{formatPKR(product.previousPrice)}</p>
           ) : null}
         </div>
       ),
@@ -184,7 +185,7 @@ export default function Products() {
         <div>
           <p className="eyebrow">Catalog</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Products</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             {products.length} {products.length === 1 ? 'product' : 'products'} in the demo catalog. Changes
             appear on the storefront immediately and are saved in this browser.
           </p>
@@ -259,7 +260,7 @@ export default function Products() {
             <Icon name="filter" className="h-4 w-4" /> Clear
           </button>
         </div>
-        <p className="mt-3 text-xs text-dark/55" aria-live="polite">
+        <p className="mt-3 text-xs text-dark/70" aria-live="polite">
           Showing {filtered.length} of {products.length} {products.length === 1 ? 'product' : 'products'}
           {hasActiveFilters ? ' matching your filters' : ''}.
         </p>

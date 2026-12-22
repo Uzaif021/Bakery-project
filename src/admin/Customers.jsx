@@ -108,7 +108,7 @@ export default function Customers() {
           </span>
           <div className="min-w-0">
             <p className="truncate font-semibold text-dark">{customer.fullName}</p>
-            <p className="truncate text-xs text-dark/55">{customer.email}</p>
+            <p className="truncate text-xs text-dark/70">{customer.email}</p>
           </div>
         </div>
       ),
@@ -167,7 +167,7 @@ export default function Customers() {
         <div>
           <p className="eyebrow">People</p>
           <h1 className="mt-1 font-heading text-2xl font-bold text-dark sm:text-3xl">Customers</h1>
-          <p className="mt-1 max-w-2xl text-sm text-dark/65">
+          <p className="mt-1 max-w-2xl text-sm text-dark/70">
             Registered demo customer accounts, including seeded sample customers. Order counts and total
             spending are computed from demo orders linked to each account — guest orders are not included.
           </p>
@@ -177,19 +177,19 @@ export default function Customers() {
 
       <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">Total customers</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Total customers</p>
           <p className="mt-1 font-heading text-2xl font-bold text-dark">{summary.total}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">With orders</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">With orders</p>
           <p className="mt-1 font-heading text-2xl font-bold text-dark">{summary.withOrders}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">Linked orders</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Linked orders</p>
           <p className="mt-1 font-heading text-2xl font-bold text-dark">{summary.linkedOrders}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs font-semibold uppercase tracking-wider text-dark/55">Customer spending</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-dark/70">Customer spending</p>
           <p className="mt-1 truncate font-heading text-xl font-bold text-chocolate sm:text-2xl">
             {formatPKR(summary.totalSpending)}
           </p>
@@ -214,7 +214,7 @@ export default function Customers() {
             className="field-input !pl-10"
           />
         </div>
-        <p className="mt-3 text-xs text-dark/55" aria-live="polite">
+        <p className="mt-3 text-xs text-dark/70" aria-live="polite">
           Showing {filtered.length} of {rows.length} {rows.length === 1 ? 'customer' : 'customers'}
           {search.trim() ? ' matching your search' : ''}.
         </p>
@@ -272,25 +272,25 @@ export default function Customers() {
           <div className="space-y-5">
             <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
               <div className="rounded-xl bg-cream/70 px-3.5 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">Phone</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">Phone</dt>
                 <dd className="mt-0.5 break-words text-xs font-medium text-dark sm:text-sm">
                   {selectedCustomer.phone || 'Not provided'}
                 </dd>
               </div>
               <div className="rounded-xl bg-cream/70 px-3.5 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">Orders</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">Orders</dt>
                 <dd className="mt-0.5 font-heading text-lg font-bold text-dark">
                   {selectedCustomer.orderCount}
                 </dd>
               </div>
               <div className="rounded-xl bg-cream/70 px-3.5 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">Spending</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">Spending</dt>
                 <dd className="mt-0.5 font-heading text-base font-bold text-chocolate">
                   {formatPKR(selectedCustomer.totalSpending)}
                 </dd>
               </div>
               <div className="rounded-xl bg-cream/70 px-3.5 py-3">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/50">Joined</dt>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-dark/70">Joined</dt>
                 <dd className="mt-0.5 text-xs font-medium text-dark sm:text-sm">
                   {formatDisplayDate(selectedCustomer.createdAt)}
                 </dd>
@@ -310,7 +310,7 @@ export default function Customers() {
                   {[selectedCustomer.city, selectedCustomer.postalCode].filter(Boolean).join(' ')}
                 </p>
               ) : (
-                <p className="mt-1.5 text-sm text-dark/55">No address saved on this demo account.</p>
+                <p className="mt-1.5 text-sm text-dark/70">No address saved on this demo account.</p>
               )}
             </section>
 
@@ -318,18 +318,18 @@ export default function Customers() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 id="customer-history-heading" className="font-heading text-lg font-semibold text-dark">
                   Order History{' '}
-                  <span className="text-sm font-normal text-dark/55">
+                  <span className="text-sm font-normal text-dark/70">
                     ({customerOrders.length})
                   </span>
                 </h3>
-                <p className="text-[11px] text-dark/50">Sample demo orders</p>
+                <p className="text-[11px] text-dark/70">Sample demo orders</p>
               </div>
 
               {customerOrders.length === 0 ? (
                 <div className="mt-3 rounded-2xl border border-dashed border-caramel/70 bg-cream/40 px-4 py-8 text-center">
-                  <Icon name="package" className="mx-auto h-8 w-8 text-chocolate/60" />
+                  <Icon name="package" className="mx-auto h-8 w-8 text-chocolate/80" />
                   <p className="mt-2 font-heading text-lg font-semibold text-dark">No linked orders</p>
-                  <p className="mx-auto mt-1 max-w-md text-sm text-dark/60">
+                  <p className="mx-auto mt-1 max-w-md text-sm text-dark/70">
                     {selectedCustomer.fullName} has not placed any demo orders while signed in. Guest
                     orders are not linked to accounts.
                   </p>
@@ -351,7 +351,7 @@ export default function Customers() {
                           </Link>
                           <OrderStatusBadge status={order.status} />
                         </div>
-                        <p className="mt-1 text-xs text-dark/60">
+                        <p className="mt-1 text-xs text-dark/70">
                           {formatDisplayDate(order.createdAt)} · {itemCount(order)}{' '}
                           {itemCount(order) === 1 ? 'item' : 'items'} ·{' '}
                           {order.items.map((item) => item.name).join(', ')}
