@@ -21,12 +21,18 @@ import { seedSettings } from '../data/settings.js';
 
 const UNAVAILABLE_ERROR = 'Browser storage is unavailable. Changes cannot be saved.';
 const QUOTA_ERROR = 'Storage is full. Remove some data (for example uploaded images) and try again.';
+const CUSTOMIZABLE_REPAIR_VERSION = 1;
 
 /** Builds a fresh deep copy of the seed value for a storage key. */
 export function createSeedValue(key, nowISO = new Date().toISOString()) {
   switch (key) {
     case STORAGE_KEYS.META:
-      return { schemaVersion: SCHEMA_VERSION, seedVersion: SEED_VERSION, initializedAt: nowISO };
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        seedVersion: SEED_VERSION,
+        initializedAt: nowISO,
+        customizableRepairVersion: CUSTOMIZABLE_REPAIR_VERSION,
+      };
     case STORAGE_KEYS.PRODUCTS:
       return cloneDeep(seedProducts);
     case STORAGE_KEYS.CATEGORIES:
@@ -262,6 +268,43 @@ export function initializeLocalData(storage = createStorage()) {
     }
   });
 
+  // One-time repair for older saved data where seed cakes were stored with
+  // `customizable: false`, including records whose `updatedAt` changed after a
+  // legacy admin/stock save. The meta marker keeps later admin choices intact.
+  try {
+    const metaRead = storage.read(STORAGE_KEYS.META);
+    const productsRead = storage.read(STORAGE_KEYS.PRODUCTS);
+    const metaValid =
+      metaRead.ok &&
+      metaRead.found &&
+      validateStoreValue(STORAGE_KEYS.META, metaRead.value);
+    const productsValid =
+      productsRead.ok &&
+      productsRead.found &&
+      validateStoreValue(STORAGE_KEYS.PRODUCTS, productsRead.value);
+
+    if (metaValid && productsValid) {
+      const metaWasReset =
+        seededKeys.includes(STORAGE_KEYS.META) || recoveredKeys.includes(STORAGE_KEYS.META);
+      const metaCurrent =
+        Number(metaRead.value.customizableRepairVersion) >= CUSTOMIZABLE_REPAIR_VERSION;
+      if (!metaCurrent || metaWasReset) {
+        const repaired = migrateSeedProductCustomizable(productsRead.value, { includeEdited: true });
+        const changed = repaired.some((product, index) => product !== productsRead.value[index]);
+        if (!changed || storage.write(STORAGE_KEYS.PRODUCTS, repaired).ok) {
+          if (!metaCurrent) {
+            storage.write(STORAGE_KEYS.META, {
+              ...metaRead.value,
+              customizableRepairVersion: CUSTOMIZABLE_REPAIR_VERSION,
+            });
+          }
+        }
+      }
+    }
+  } catch {
+    // Best-effort repair; readStore still applies the safe seed migration.
+  }
+
   return {
     notices,
     storageAvailable: available,
@@ -305,13 +348,14 @@ const SEED_CUSTOMIZABLE_IDS = new Set(
 /**
  * Repairs untouched seed products from older localStorage data where a cake's
  * `customizable` flag was saved as false. Admin-edited products
- * (updatedAt differs from createdAt) are left untouched so explicit changes persist.
+ * (updatedAt differs from createdAt) are left untouched by default so explicit
+ * changes persist. Pass `{ includeEdited: true }` for the one-time repair.
  */
-export function migrateSeedProductCustomizable(products) {
+export function migrateSeedProductCustomizable(products, { includeEdited = false } = {}) {
   return products.map((product) => {
     if (!product || !SEED_CUSTOMIZABLE_IDS.has(product.id)) return product;
     if (product.customizable !== false) return product;
-    if (product.updatedAt !== product.createdAt) return product;
+    if (!includeEdited && product.updatedAt !== product.createdAt) return product;
     if (!CAKE_CATEGORY_IDS.includes(product.categoryId)) return product;
     return { ...product, customizable: true };
   });

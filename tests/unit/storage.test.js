@@ -271,6 +271,49 @@ test('migrateSeedProductCustomizable leaves admin-edited products untouched', ()
   );
   const migrated = migrateSeedProductCustomizable(products);
   assert.equal(migrated.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, false);
+
+  const repaired = migrateSeedProductCustomizable(products, { includeEdited: true });
+  assert.equal(repaired.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, true);
+});
+
+test('initializeLocalData runs the customizable repair once and preserves later admin changes', () => {
+  const mem = new MemoryStorage();
+  const storage = createStorage(mem);
+  initializeLocalData(storage);
+
+  // Simulate older saved data: no repair marker, and Vanilla was saved as
+  // non-customizable after its updatedAt timestamp changed.
+  const meta = JSON.parse(mem.getItem(STORAGE_KEYS.META));
+  delete meta.customizableRepairVersion;
+  mem.setItem(STORAGE_KEYS.META, JSON.stringify(meta));
+  const legacyProducts = JSON.parse(mem.getItem(STORAGE_KEYS.PRODUCTS)).map((product) =>
+    product.id === 'prod-vanilla-birthday-cake'
+      ? {
+          ...product,
+          customizable: false,
+          updatedAt: '2026-12-20T10:00:00.000Z',
+        }
+      : product,
+  );
+  mem.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(legacyProducts));
+
+  const firstRun = initializeLocalData(storage);
+  assert.deepEqual(firstRun.recoveredKeys, []);
+  const repairedProducts = JSON.parse(mem.getItem(STORAGE_KEYS.PRODUCTS));
+  assert.equal(repairedProducts.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, true);
+  assert.equal(JSON.parse(mem.getItem(STORAGE_KEYS.META)).customizableRepairVersion, 1);
+
+  // Once the repair marker is present, a later admin decision to disable
+  // customization must persist across reloads.
+  const adminDisabled = repairedProducts.map((product) =>
+    product.id === 'prod-vanilla-birthday-cake'
+      ? { ...product, customizable: false, updatedAt: '2026-12-21T10:00:00.000Z' }
+      : product,
+  );
+  mem.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(adminDisabled));
+  initializeLocalData(storage);
+  const afterAdminChange = JSON.parse(mem.getItem(STORAGE_KEYS.PRODUCTS));
+  assert.equal(afterAdminChange.find((p) => p.id === 'prod-vanilla-birthday-cake').customizable, false);
 });
 
 test('readStore repairs legacy customizable false from stored products', () => {
